@@ -1,135 +1,112 @@
-# ⚡ TechTonic 3.0
+# 🎮 GAMEDEV | PRESS START TO BEGIN!
 
-**TechTonic 3.0** is the official **First-Year Training & Practice Repository of OpenCode**, designed to onboard beginners into real-world open-source workflows through guided, wing-specific tasks.
+### 🕹️ TechTonic 3.0 | OpenCode
 
-> [!IMPORTANT]
-> The `main` branch does **not** contain project code. All starter code, issues, and contributions live inside the respective **wing branches**.
-
----
-
-## 📋 Table of Contents
-
-- [Objective](#-objective)
-- [Who Can Contribute](#-who-can-contribute)
-- [Wing-Wise Branch Structure](#-wing-wise-branch-structure)
-- [How to Contribute](#-how-to-contribute)
-- [Pull Request Rules](#-pull-request-rules)
-- [Need Help?](#-need-help)
+> **Welcome, Player One!**
+>
+> You've just entered the GameDev branch. This is where cubes turn into chairs, chairs turn into rooms, pixels become characters, and those characters eventually get to run around in actual games.
+>
+> Sounds fun? GOOD. We've got a lot to make!
 
 ---
 
-## 🎯 Objective
+## 🕹️ WHAT IS THIS BRANCH?
 
-TechTonic exists to:
+This is the GameDev learning branch of **TechTonic 3.0**, where we'll be exploring the fun, creative and sometimes chaotic world of game development.
 
-- **Teach the fundamentals of every wing** through fun, hands-on tasks and challenges
-- **Help beginners explore different domains** while learning core principles, tools, and workflows
-- **Build Git, GitHub, and open-source confidence** to prepare contributors for advanced OpenCode repositories
+We'll be trying our hands at a bunch of different things:
 
----
+| 🧩 Discipline       | What we'll be doing                                                      |
+| ------------------- | ------------------------------------------------------------------------ |
+| 🎮 Game Design      | Learning about game mechanics, game feel, level design and storytelling. |
+| 🧊 3D Modelling     | Making objects, environments and assets using Blender.                   |
+| 👾 Pixel Art        | Creating characters, environments, sprites and animations.               |
+| 🎵 Music Production | Making original music and soundtracks for games.                         |
+| 💻 Game Development | Bringing everything together and making playable games in Unity.         |
 
-## 🧩 Who Can Contribute?
+And don't worry if you've never done any of this before!
 
-- **First-year contributors only**
-- **Beginner-friendly & mentor-guided** — prior open-source experience is not required
-
----
-
-## 🌿 Wing-Wise Branch Structure
-
-TechTonic follows a **branch-based wing system**. Pick a wing that matches your interests and work strictly inside its corresponding branch:
-
-| Wing | Branch |
-| :--- | :--- |
-| Web Development | `webdev` |
-| AI / ML | `aiml` |
-| Design | `design` |
-| Game Development | `gamedev` |
-
-Each wing branch includes:
-
-- **4–5 beginner-friendly issues**
-- **Starter project code**
-- **A wing-specific `README.md`** with setup instructions, guidelines, and mentor contact details
+Whether you've already made a few games or have never opened a game engine in your life, there's a place for you here.
 
 ---
 
-## 🛠 How to Contribute
+## 🧰 YOUR INVENTORY | SOFTWARE & TOOLS
 
-### 1. Pick an Issue
+Before we get started, here are the tools we'll be using.
 
-1. Open the **Issues** tab in this repository.
-2. Choose an issue you want to solve.
-3. Read the issue description carefully to confirm **which wing branch** it belongs to (e.g., `webdev`, `appdev`, `aiml`).
+| Tool           | What is it for?               | Get it here                                          |
+| -------------- | ----------------------------- | ---------------------------------------------------- |
+| 🧊 Blender     | 3D modelling and environments | [Download](https://www.blender.org/download/)        |
+| 👾 Pixelorama  | Pixel art and 2D animation    | [Download](https://pixelorama.org/)                  |
+| 🎮 Unity 6     | Game development              | [Download](https://unity.com/download)               |
+| 🎵 Bosca Ceoil | 8-bit music composition       | [Website](https://yurisizov.itch.io/boscaceoil-blue) |
 
-### 2. Fork the Repository (All Branches)
+### 📼 BONUS CARTRIDGES | LEARNING RESOURCES
 
-1. Click **Fork** at the top right of this repository.
-2. **Uncheck** *"Copy the `main` branch only"* so all wing branches are included in your fork.
+Here are a few useful resources to check out whenever you need a little help or want to explore something further:
 
-> [!TIP]
-> Already forked only the `main` branch? Add the original repository as `upstream` and fetch the wing branch you need:
-> ```bash
-> git remote add upstream <original-repo-url>
-> git fetch upstream <wing-branch>
-> git checkout -b <wing-branch> upstream/<wing-branch>
-> ```
+- [Blender Manual](https://docs.blender.org/manual/en/latest/) | Your go-to guide for Blender.
+- [Blender Tutorials](https://www.blender.org/support/tutorials/) | Some tutorials to help you get started.
+- [Pixelorama Documentation](https://orama-interactive.github.io/Pixelorama-Docs/) | Get familiar with Pixelorama.
+- [Unity Learn](https://learn.unity.com/) | Official Unity learning resources.
+- [Unity Manual](https://docs.unity3d.com/Manual/index.html) | Learn more about how Unity works.
+- [Bosca Ceoil](https://yurisizov.itch.io/boscaceoil-blue) | Time to make some beeps and boops!
 
-### 3. Clone & Switch to Your Wing Branch
-
-```bash
-# Clone your fork
-git clone <your-fork-url>
-cd TechTonic-3.0
-
-# Switch to the target wing branch (example: webdev)
-git checkout <wing-branch>
-```
-
-Read the `README.md` inside that wing branch before writing code for any branch-specific setup or submission rules.
-
-### 4. Make Your Changes & Push
-
-```bash
-# Stage and commit your changes
-git add .
-git commit -m "Describe your change clearly"
-
-# Push to the same wing branch on your fork
-git push origin <wing-branch>
-```
-
-### 5. Open a Pull Request
-
-1. Go to your fork on GitHub and click **Compare & pull request**.
-2. Set the **base branch** to the **same wing branch** (e.g., `webdev`), **not** `main`.
-3. Reference the issue number in your PR description (e.g., `Closes #<issue-number>`) and wait for mentor review.
+You don't have to go through everything at once. Just use whatever helps with the issue you're working on.
 
 ---
 
-## 📜 Pull Request Rules
+## 🎯 THE QUEST BOARD | HOW ISSUES WORK
 
-> [!CAUTION]
-> Pull requests opened against `main`, or created from a fork containing only `main`, will be **rejected**.
+All our activities and challenges will be organised as GitHub issues.
 
-- Work **only** inside the wing branch specified by your issue.
-- Follow the instructions in your wing branch's `README.md`.
-- Keep each PR focused on a single issue with clean, descriptive commit messages.
+Every issue will have:
 
----
+- A title (hopefully a very silly one).
+- A short description of what you'll be making or learning.
+- Submission requirements.
+- Points based on difficulty.
 
-## 🆘 Need Help?
-
-Each wing branch contains its **own `README.md`** with:
-
-- Branch-specific setup and contribution guidelines
-- The **Discord IDs of that wing's maintainers/mentors**
-
-If you are stuck or need clarification, reach out to the mentors listed in your wing branch's `README.md`.
-
-> [!WARNING]
-> Do **not** DM random mentors. Always use the Discord IDs listed in your wing branch's `README.md`.
+Feel free to pick up whichever issues interest you, explore different disciplines and try out new things. Just keep an eye out for any prerequisites mentioned in an issue.
 
 ---
 
-> *Learn. Build. Rise.* 🚀
+## 📦 HOW TO CONTRIBUTE
+
+1. Browse the open issues in this branch.
+2. Pick an issue you'd like to work on.
+3. Read through its description and submission requirements.
+4. Get creating! Document your process wherever required.
+5. Submit a Pull Request using the repository's PR template.
+6. Wait for your work to be reviewed.
+
+Make sure your submissions are your own work and remember to credit any external resources or references you use.
+
+**Need help?** Having trouble with something or just have a question? Join us on Discord and ask away. We're happy to help! 💬
+
+---
+
+## 🪄 A FEW HOUSE RULES
+- Don't hesitate to ask questions or help out fellow contributors on Discord.
+- Follow the submission guidelines and PR template.
+- No AI-generated submissions. We want to see your own creativity, experiments and learning process.
+- Don't copy someone else's work and pass it off as your own.
+---
+
+# 🚀 READY PLAYER ONE?
+
+There are characters to draw, rooms to build, music to compose, mechanics to experiment with and games waiting to happen.
+
+You might start with a cube.
+
+You might end up making an entire world.
+
+**Either way, press START. We've got games to make!** 🎮
+
+**Your mentor,**
+
+**Kushagra!!** 🕹️
+
+\<p align="center">
+&#x20; \<b>MADE WITH ☕, PIXELS, QUESTIONABLE BURGERS AND A LOT OF LOVE.\</b>
+\</p>
