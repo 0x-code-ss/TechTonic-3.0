@@ -1,3 +1,4 @@
+
 # 🎮 GAMEDEV | PRESS START TO BEGIN!
 
 ### 🕹️ TechTonic 3.0 | OpenCode
@@ -73,12 +74,14 @@ Feel free to pick up whichever issues interest you, explore different discipline
 
 ## 📦 HOW TO CONTRIBUTE
 
-1. Browse the open issues in this branch.
+1. **Fork the repository.** Make sure to uncheck **"Copy the `main` branch only"** so that you get the `gamedev` branch too.
 2. Pick an issue you'd like to work on.
 3. Read through its description and submission requirements.
 4. Get creating! Document your process wherever required.
-5. Submit a Pull Request using the repository's PR template.
+5. Submit a Pull Request using the repository's PR template. **Make sure your PR targets the `gamedev` branch, NOT `main`.**
 6. Wait for your work to be reviewed.
+
+**IMPORTANT:** All GameDev contributions must be submitted to the `gamedev` branch. Pull Requests targeting `main` will not be accepted.
 
 Make sure your submissions are your own work and remember to credit any external resources or references you use.
 
@@ -87,10 +90,12 @@ Make sure your submissions are your own work and remember to credit any external
 ---
 
 ## 🪄 A FEW HOUSE RULES
+
 - Don't hesitate to ask questions or help out fellow contributors on Discord.
 - Follow the submission guidelines and PR template.
 - No AI-generated submissions. We want to see your own creativity, experiments and learning process.
 - Don't copy someone else's work and pass it off as your own.
+
 ---
 
 # 🚀 READY PLAYER ONE?
@@ -103,10 +108,12 @@ You might end up making an entire world.
 
 **Either way, press START. We've got games to make!** 🎮
 
-**Your mentor,**
+**Your Mentor,**
 
 **Kushagra!!** 🕹️
 
+**Discord ID:** `Kdev (real_kdev)`
+
 <p align="center">
-&#x20; <b>MADE WITH ☕, PIXELS, QUESTIONABLE BURGERS AND A LOT OF LOVE.</b>
+  <b>MADE WITH ☕, PIXELS, QUESTIONABLE BURGERS AND A LOT OF LOVE.</b>
 </p>
