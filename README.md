@@ -134,4 +134,4 @@ If you are stuck or need clarification, reach out to the mentors listed in your 
 
 > *Learn. Build. Rise.* 🚀
 
-https://discord.com/users/1405588545380421722
+
