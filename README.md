@@ -107,6 +107,6 @@ You might end up making an entire world.
 
 **Kushagra!!** 🕹️
 
-\<p align="center">
-&#x20; \<b>MADE WITH ☕, PIXELS, QUESTIONABLE BURGERS AND A LOT OF LOVE.\</b>
-\</p>
+<p align="center">
+&#x20; <b>MADE WITH ☕, PIXELS, QUESTIONABLE BURGERS AND A LOT OF LOVE.</b>
+</p>
