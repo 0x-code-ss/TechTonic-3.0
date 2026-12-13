@@ -1,0 +1,25 @@
+# Quest 1: Finding the Secret Sauce – Balatro
+
+I chose **Balatro** for this quest. What makes it satisfying is how it combines simple card gameplay with rewarding animations, sounds and effects.
+
+1. **Card scoring:** When you play a hand, the cards flip one by one and contribute to your score. The animations and sounds make scoring feel satisfying and give clear feedback.
+
+2. **Joker effects:** Jokers activate one after another when you play a hand. Seeing multiple Jokers trigger and build up your score makes combos really fun.
+
+3. **Big scores:** Watching the chips and multiplier numbers increase, especially when you manage to build a strong combo, feels very rewarding.
+
+4. **Special cards:** Foil, Holographic and Polychrome cards have different visual effects. They stand out from normal cards and make finding them feel special.
+
+5. **Booster packs:** Opening booster packs and discovering new cards or Jokers adds an element of surprise. You never know what you might get, and finding something that fits your strategy feels great.
+
+# Quest 2: A Little About Me
+
+**Name:** Prakhar Gupta
+
+**Favourite games:** Clash of Clans and Clash Royale.
+
+**GameDev experience:** I have made a couple of basic text-based games in Java, including Tic-Tac-Toe and a Number Guessing Game. I haven't really explored game development beyond that.
+
+**What I'm excited to learn:** I'm not entirely sure yet. I mainly want to explore different areas of game development, learn new things and see what interests me the most.
+
+**Fun fact:** I like exploring almost everything in a game right from the start instead of actually progressing through it. I end up burning myself out before getting very far!
