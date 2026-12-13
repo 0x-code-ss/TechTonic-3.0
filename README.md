@@ -186,6 +186,30 @@
   </tr>
 </table>
 
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/IntellectDaksh">
+        <img src="https://github.com/IntellectDaksh.png?size=160" width="105" height="105" alt="Daksh" />
+      </a>
+      <br />
+      <a href="https://github.com/IntellectDaksh">
+        <img src="https://img.shields.io/badge/@IntellectDaksh-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/IntellectDaksh">Daksh</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>Python</code> <code>TypeScript</code> <code>Next.js</code> <code>Go</code>
+      <br />
+      <b>One-liner:</b> <i>"Learning by breaking things and shipping clean tools."</i>
+    </td>
+  </tr>
+</table>
+
 
 
 
