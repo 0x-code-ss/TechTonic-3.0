@@ -179,7 +179,7 @@
       <br /><br />
       <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
       <br />
-      <b>One-liner:</b> <i>"YOUR ONE-LINER HERE"</i>
+      <b>One-liner:</b> <i>"Living off borrowed time the clock tick faster."</i>
     </td>
   </tr>
 </table>
