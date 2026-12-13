@@ -1,0 +1,33 @@
+=========================================
+QUEST 1: FIND THE SECRET SAUCE (GAME JUICE)
+=========================================
+Chosen Game: Clash of Clans
+
+1. Visual Magic (Village Sceneries, Battle Animations & Hero Skins):
+   - What happens: Custom base sceneries transform the entire village environment, hero skins add custom attack animations and spawned-unit visuals, and raids erupt with spell rings, eagle artillery strikes, and wall-shattering particle effects.
+   - Why it feels satisfying: Distinct visual themes make every village feel personal and alive, while high-contrast battle particles let you read chaotic multi-troop attacks at a glance.
+
+2. Sound Goodies (Signature BGM & Addictive Resource Collection):
+   - What happens: Every screen has its own distinct musical cue—from the calm acoustic village theme to the iconic battle-prep drumroll—and tapping Gold Mines, Elixir Collectors, or Dark Elixir Drills triggers crisp, escalating coin and liquid chimes.
+   - Why it feels satisfying: The audio cues anchor the rhythm of the game, turning a routine daily login to tap collectors into an immediate, tactile dopamine loop.
+
+3. Movement Matters (Unique Troop & Hero Pathing Animations):
+   - What happens: Every unit telegraphs its role through distinct movement and attack cycles—from Balloons drifting steadily toward defenses and Hog Riders vaulting walls, to Electro Dragons charging lightning arcs and Heroes executing signature ability animations.
+   - Why it feels satisfying: Readable, character-rich animations make troop deployment feel responsive and strategic, allowing you to anticipate pathing and time spells with precision.
+
+4. Instant Feedback (Pixel-Accurate Deployment & Defense Reactions):
+   - What happens: Tapping anywhere outside the red deployment border spawns troops instantaneously with zero input lag, while defensive towers snap to targets, mortars launch arcing shells, and buildings crumble with smoke bursts at exact HP thresholds.
+   - Why it feels satisfying: Tight, deterministic responsiveness ensures that whether a funnel succeeds or a Queen Walk goes sideways, every outcome feels fair, immediate, and directly tied to your timing.
+
+5. Little Rewards (Clan Wars, CWL, Season Challenges & Upgrade Milestones):
+   - What happens: Completing daily Star Bonuses, climbing Season Pass tiers, earning Clan War League (CWL) medals, and watching builders finish multi-day upgrades trigger celebratory fanfare, glowing Town Hall transformations, and immediate stat boosts.
+   - Why it feels satisfying: Layered short-term and long-term reward loops ensure that every single raid, war attack, and builder cycle delivers tangible progression toward a stronger base.
+
+=========================================
+QUEST 2: WHO'S BEHIND THE CONTROLLER?
+=========================================
+- Name: Aryan Kumar
+- Favourite Games: Clash of Clans, GTA San Andreas, GTA-IV, Pokemon let's go pikachu
+- Tried Making a Game Before?: Not yet—currently building my foundation in C/C++, HTML, CSS, and JavaScript, and excited to create my first playable game prototype here!
+- Most Excited to Learn: Game physics, pathfinding AI, particle systems, and how tight audiovisual feedback loops ("game juice") make strategy and action games feel deeply rewarding.
+- Fun Fact / Quirky Hobby: I enjoy experimenting with homemade coffee, shakes, and ice cream recipes between coding sessions—and I love hunting for rare, low-overlap answers in word-association games.
