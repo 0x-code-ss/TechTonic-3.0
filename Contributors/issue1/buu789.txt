@@ -1,0 +1,56 @@
+# My Introduction
+
+**Name:** Naitik Yadav
+
+**Favourite Games:** Dragon Ball Legends and other games with fun gameplay and cool animations.
+
+**Have I tried making games before?**  
+I am still new to game development and haven't explored it much yet, but I am interested in learning how games are made.
+
+**What am I excited to learn?**  
+I want to learn how animations, sound effects, and small gameplay details make a game more fun and satisfying to play.
+
+**Fun Fact:**  
+I like noticing small details in games that make them feel more enjoyable, even if most players don't pay much attention to them.
+
+# Game Juice Analysis: Dragon Ball Legends
+
+## 1. Rising Rush
+
+**What happens:**  
+When we collect Dragon Balls, we can use Rising Rush to perform a powerful attack with a cool animation.
+
+**Why it feels satisfying:**  
+The animation, effects, and huge damage make it feel like a really powerful move. It also feels rewarding because we have to collect Dragon Balls before using it.
+
+## 2. Vanishing Step
+
+**What happens:**  
+When we swipe at the right time, our character dodges an enemy attack by quickly disappearing and reappearing.
+
+**Why it feels satisfying:**  
+The dodge feels really smooth, and being able to avoid an attack at the last moment and counterattack makes the gameplay exciting.
+
+## 3. Dokabaki Impact
+
+**What happens:**  
+When two attacks clash, the game shows a special animation where both players compete to win the clash.
+
+**Why it feels satisfying:**  
+The sudden clash, animations, and suspense make the fight more interesting. Winning the clash also feels rewarding.
+
+## 4. Special Cover Change
+
+**What happens:**  
+Some characters can jump in during an enemy combo and save the current character with a special animation.
+
+**Why it feels satisfying:**  
+It feels cool when a character suddenly interrupts an opponent's combo. It also makes different characters feel unique.
+
+## 5. Ultimate Arts
+
+**What happens:**  
+Ultimate Arts are powerful attacks with special animations, camera angles, and visual effects.
+
+**Why it feels satisfying:**  
+The animations look amazing and make the attack feel really powerful. Landing one on an opponent feels like a great moment in the match.
