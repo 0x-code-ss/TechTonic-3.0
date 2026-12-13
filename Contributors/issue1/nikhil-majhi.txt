@@ -1,0 +1,35 @@
+==================================================
+QUEST 2: WHO'S BEHIND THE CONTROLLER?
+==================================================
+
+Name: Nikhil Majhi
+GitHub: nikhil-majhi
+College: Motilal Nehru National Institute of Technology, Allahabad (1st Year)
+Favourite Game: Pokemon FireRed
+Have I tried making a game before? Not yet, this is my first step into GameDev!
+What I'm most excited to learn: How game loops, animations, sound design, and responsive feedback turn simple mechanics into something memorable.
+Fun Fact: Even after playing newer games, GBA-era pixel art and chiptune soundtracks like FireRed still feel timeless to me.
+
+==================================================
+QUEST 1: THE SECRET SAUCE — POKEMON FIRERED
+==================================================
+
+1. Pokeball Shake & Capture Click (Suspense + Reward)
+- What happens: When you throw a Pokeball, it arcs across the screen, pops open with a burst of light, and wobbles up to three times with a rising sound cue before clicking shut with little stars.
+- Why it feels satisfying: Each wobble builds genuine suspense, and the final "click" + star particles + victory jingle gives an instant dopamine hit when a tough Pokemon finally stays in the ball.
+
+2. Super-Effective Hit Flash & HP Bar Drain (Instant Feedback)
+- What happens: Landing a super-effective move triggers a crisp hit-flash on the enemy sprite, a heavier impact sound, and a smooth animated drain of the opponent's HP bar (changing from green to yellow to red) before the "It's super effective!" text.
+- Why it feels satisfying: Even in a turn-based RPG, the combination of audio weight, sprite blink, and smooth bar animation makes every strategic type matchup feel punchy and rewarding.
+
+3. Running Shoes & Bicycle Speed Boost (Movement Matters)
+- What happens: Holding B with the Running Shoes switches your character's walking animation to a faster stride, and hopping on the Bicycle lets you zip across Kanto routes with a faster, upbeat cycling theme.
+- Why it feels satisfying: Responsive speed upgrades respect the player's time and make backtracking between towns feel breezy instead of tedious.
+
+4. Healing Machine Jingle at Pokemon Centers (Sound Goodies)
+- What happens: Nurse Joy places your Pokeballs onto the machine; each ball lights up one by one in sync with the iconic 5-note healing chime, and your party's HP is restored.
+- Why it feels satisfying: The audio-visual synchronization turns a routine menu chore into a comforting ritual that signals safety and readiness for the next route.
+
+5. Gym Badge Case & Level-Up Stat Pop-up (Little Rewards)
+- What happens: Defeating a Gym Leader plays the fanfare and adds a shiny badge to your Trainer Card, while leveling up plays a crisp chime and pops up a clean stat-increase breakdown (+HP, +Attack, +Speed, etc.).
+- Why it feels satisfying: Seeing concrete numerical growth alongside a collectible badge makes every battle feel meaningful and motivates you to keep exploring.
