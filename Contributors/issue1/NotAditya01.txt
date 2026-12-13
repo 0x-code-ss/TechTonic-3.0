@@ -1,0 +1,28 @@
+﻿# Game Juice - NotAditya01
+
+## Quest 2: Who's behind the controller?
+
+Hi, I'm Aditya. I usually play Pokémon games, but I will happily sink hours into any platformer with a good jump button. I have never built a game before, so this is my first proper look at how the feel of a game is actually made. I am most excited to learn how tiny feedback details add up to something that just feels right. Fun fact: my favourite Pokémon is Charizard, which probably explains why I keep picking the fire-type even when the gym is a water gym.
+
+## Quest 1: The secret sauce in Pokémon
+
+I picked Pokémon (FireRed on the GBA, and Scarlet on the Switch) because it is the one game I have played enough to notice the small stuff.
+
+**1. The Poké Ball wobble and the catch click**
+After you throw a ball, the ball drops, shakes three times, and then either clicks shut or bursts open. The wobble is a small animation, but the timing is the whole drama: each shake pauses a little longer than the last, so the tension builds. The click that ends it is short, sharp and satisfying, and the escape burst is loud and bright so losing never feels quiet. It reads instantly with no text explaining the result.
+
+**2. The HP bar draining in colour stages**
+Damage does not just remove a number. The bar slides down slowly, and the colour changes from green to yellow to red as it falls. When you are in the red, a repeating low beep starts and the music does not stop for you. That slow slide is deliberate: it makes a big hit feel like it lands, and it gives you a second to react. The colour is doing the explaining, so you understand the danger even with the volume off.
+
+**3. The screen flash and shake on an effective hit**
+A super-effective hit flashes the screen white and shakes it slightly, while a normal hit barely moves. That contrast is the feedback. It tells you your type choice worked before you read any text. The shake is short and small on purpose: enough to feel like impact, not so much that it becomes annoying on the hundredth battle.
+
+**4. The Pokémon Center heal sequence**
+Healing is a chore in most games, so Pokémon turns it into a small reward. The machine plays a rising jingle, the ball sparkles, and the HP bars refill while the text scrolls at the same pace as the sound. Everything finishes together, so the moment feels complete instead of waiting on a loading bar. It is a routine action dressed up as a tiny celebration.
+
+**5. The level-up flash and stat pop-ups**
+When a Pokémon levels up, the sprite flashes, a short fanfare plays, and the new stats appear one after another. The flash pulls your eye to the sprite, the sound confirms it happened, and the sequential stat text gives the moment some length so it does not feel like a notification you might miss. Bigger moments, like an evolution, get a longer animation and a different tune, so the game clearly ranks how important each event is.
+
+## What I took from it
+
+None of these are complicated features. They are short sounds, small colour changes, and animations that finish at the right moment. The game just never leaves an action without an answer. That is the part I want to learn to build.
