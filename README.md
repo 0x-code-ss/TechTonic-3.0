@@ -135,6 +135,28 @@
 <br />
 
 <!-- Paste your Contributor Card below this line -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/nemetrix15">
+        <img src="https://github.com/nemetrix15.png?size=160" width="105" height="105" alt="Venu S. Wandile" />
+      </a>
+      <br />
+      <a href="https://github.com/nemetrix15">
+        <img src="https://img.shields.io/badge/@nemetrix15-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/nemetrix15">Venu S. Wandile</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
+      <br />
+      <b>One-liner:</b> <i>“You sacrifice other lives so that your own life can continue. That is how animals live. Humans are one-of-a kind creatures that commit suicide.” – Migi</i>
+    </td>
+  </tr>
+</table>
 
 <!-- Contributor Card -->
 <table>
