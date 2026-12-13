@@ -3,7 +3,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/OpenCode-WebD%20Wing-0d1117?style=for-the-badge&logo=github&logoColor=58a6ff" alt="OpenCode WebD Wing" />
-    <img src="https://img.shields.io/badge/Issue-WD--01-1f6feb?style=for-the-badge&logo=git&logoColor=white" alt="Issue WD-06" />
+    <img src="https://img.shields.io/badge/Issue-WD--01-1f6feb?style=for-the-badge&logo=git&logoColor=white" alt="Issue WD-01" />
     <img src="https://img.shields.io/badge/PRs-Welcome-238636?style=for-the-badge&logo=githubactions&logoColor=white" alt="PRs Welcome" />
   </p>
 
@@ -109,18 +109,18 @@
 <table>
   <tr>
     <td align="center" width="150">
-      <a href="[https://github.com/](https://github.com/)<your-github-username>">
-        <img src="[https://github.com/](https://github.com/)<your-github-username>.png?size=160" width="105" height="105" alt="<Your Name>" />
+      <a href="https://github.com/<your-github-username>">
+        <img src="https://github.com/<your-github-username>.png?size=160" width="105" height="105" alt="<Your Name>" />
       </a>
       <br />
-      <a href="[https://github.com/](https://github.com/)<your-github-username>">
-        <img src="[https://img.shields.io/badge/@your--username-0d1117?style=flat-square&logo=github&logoColor=white](https://img.shields.io/badge/@your--username-0d1117?style=flat-square&logo=github&logoColor=white)" alt="GitHub" />
+      <a href="https://github.com/<your-github-username>">
+        <img src="https://img.shields.io/static/v1?label=&message=@<your-github-username>&color=0d1117&style=flat-square&logo=github&logoColor=white" alt="GitHub" />
       </a>
     </td>
     <td width="600">
-      <h3><a href="[https://github.com/](https://github.com/)<your-github-username>">Your Name</a></h3>
-      <img src="[https://img.shields.io/badge/Contributor-238636?style=flat-square](https://img.shields.io/badge/Contributor-238636?style=flat-square)" alt="Contributor" />
-      <img src="[https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square](https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square)" alt="OpenCode" />
+      <h3><a href="https://github.com/<your-github-username>">Your Name</a></h3>
+      <img src="https://img.shields.io/static/v1?label=&message=@<your-github-username>&color=0d1117&style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
       <br /><br />
       <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
       <br />
@@ -128,3 +128,10 @@
     </td>
   </tr>
 </table>
+```
+
+</details>
+
+<br />
+
+<!-- Paste your Contributor Card below this line -->
