@@ -37,6 +37,7 @@ pokedex-2.0/
 | Name | Discord ID |
 |------|------------|
 | Arnav Singh | `arsin8533` |
+| Ayush Pancholi | `Ahyushpancholii` |
 
 Questions about an issue? Ask in the Discord first, then ping your mentor.
 
