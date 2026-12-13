@@ -164,22 +164,22 @@
 <table>
   <tr>
     <td align="center" width="150">
-      <a href="[https://github.com/](https://github.com/)sidDharth26o8">
-        <img src="[https://github.com/](https://github.com/)sidDharth26o8.png?size=160" width="105" height="105" alt="Siddharth" />
+      <a href="https://github.com/sidDharth26o8">
+        <img src="https://github.com/sidDharth26o8.png?size=160" width="105" height="105" alt="Siddharth" />
       </a>
       <br />
-      <a href="[https://github.com/](https://github.com/)sidDharth26o8">
-        <img src="[https://img.shields.io/badge/@sidDharth26o8-0d1117?style=flat-square&logo=github&logoColor=white](https://img.shields.io/badge/@sidDharth26o8-0d1117?style=flat-square&logo=github&logoColor=white)" alt="GitHub" />
+      <a href="https://github.com/sidDharth26o8">
+        <img src="https://img.shields.io/badge/@sidDharth26o8-0d1117?style=flat-square&logo=github&logoColor=white" alt="@sidDharth26o8" />
       </a>
     </td>
     <td width="600">
-      <h3><a href="[https://github.com/](https://github.com/)<sidDharth26o8>">Siddharth Jain</a></h3>
-      <img src="[https://img.shields.io/badge/Contributor-238636?style=flat-square](https://img.shields.io/badge/Contributor-238636?style=flat-square)" alt="Contributor" />
-      <img src="[https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square](https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square)" alt="OpenCode" />
+      <h3><a href="https://github.com/sidDharth26o8">Siddharth Jain</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-%2726-1f6feb?style=flat-square" alt="OpenCode '26" />
       <br /><br />
       <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
       <br />
-      <b>One-liner:</b> <i>"living off borrowed time the clock tick faster."</i>
+      <b>One-liner:</b> <i>"YOUR ONE-LINER HERE"</i>
     </td>
   </tr>
 </table>
