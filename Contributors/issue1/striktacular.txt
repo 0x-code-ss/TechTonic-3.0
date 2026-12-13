@@ -1,0 +1,55 @@
+**Name:** Abhishek Srivastava
+
+**Favourite Games:** Doom and Ultrakill
+
+**Have I tried making games before?**  
+I did try game making back in 9th and 10th , did some low level stuff with pygame sdl2 and sfml, have some background
+with kivy python too.
+**What am I excited to learn?**  
+I want to learn how to code mechanics and stuff in the game, also want to learn more pixel art and 3d.
+
+**Fun Fact:**  
+I like action fast paced games , thus ultrakill
+# Game Juice Analysis: ultrakill
+
+# Game Juice Analysis: ULTRAKILL
+
+## 1. Parrying
+
+**What happens:**  
+When an enemy attacks, we can punch at the right moment to parry the attack. This can send projectiles back towards enemies and deal damage.
+
+**Why it feels satisfying:**  
+The perfect timing, sound effects, and sudden counterattack make parrying feel incredibly rewarding. It also encourages aggressive gameplay instead of simply avoiding attacks.
+
+## 2. Coin Toss (Marksman Revolver)
+
+**What happens:**  
+We throw a coin into the air and shoot it with the Marksman Revolver. The bullet ricochets off the coin and automatically targets an enemy.
+
+**Why it feels satisfying:**  
+The coin toss feels extremely stylish, especially when we hit multiple enemies using ricochets. The sound effects, visual effects, and satisfaction of landing a perfectly timed shot make it a memorable mechanic.
+
+## 3. Wall Splatter and Blood Healing
+
+**What happens:**  
+When we damage enemies, they release blood. Staying close to enemies allows us to absorb their blood and restore our health.
+
+**Why it feels satisfying:**  
+It rewards aggressive gameplay and encourages us to stay close to enemies rather than constantly running away. The blood effects and healing feedback make combat feel intense and satisfying.
+
+## 4. Weapon Switching and Combos
+
+**What happens:**  
+We can quickly switch between different weapons and their variants to combine attacks and deal damage in creative ways.
+
+**Why it feels satisfying:**  
+The freedom to experiment with different weapon combinations makes combat feel dynamic. Quickly switching weapons and chaining attacks creates a sense of speed, skill, and mastery.
+
+## 5. Ranks and Style Meter
+
+**What happens:**  
+The game tracks our performance during combat and awards style points for performing different actions, such as parrying, using different weapons, and killing enemies creatively. We can achieve ranks ranging from D to SSS.
+
+**Why it feels satisfying:**  
+The style meter rewards creativity and skill rather than just defeating enemies. Trying to maintain a high rank makes every fight feel like an opportunity to improve and perform better.
