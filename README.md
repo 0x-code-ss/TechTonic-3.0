@@ -136,6 +136,7 @@
 
 <!-- Paste your Contributor Card below this line -->
 
+
 <!-- Contributor Card -->
 <table>
   <tr>
@@ -160,10 +161,32 @@
   </tr>
 </table>
 
-
-
 <!-- Contributor Card -->
 <table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/sidDharth26o8">
+        <img src="https://github.com/sidDharth26o8.png?size=160" width="105" height="105" alt="Siddharth" />
+      </a>
+      <br />
+      <a href="https://github.com/sidDharth26o8">
+        <img src="https://img.shields.io/badge/@sidDharth26o8-0d1117?style=flat-square&logo=github&logoColor=white" alt="@sidDharth26o8" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/sidDharth26o8">Siddharth Jain</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-%2726-1f6feb?style=flat-square" alt="OpenCode '26" />
+      <br /><br />
+      <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
+      <br />
+      <b>One-liner:</b> <i>"Living off borrowed time the clock tick faster."</i>
+      </td>
+  </tr>
+</table>
+
+<!-- Contributor Card -->
+  <table>
   <tr>
     <td align="center" width="150">
       <a href="https://github.com/Dharani-Dagada">
@@ -210,8 +233,197 @@
   </tr>
 </table>
 
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/nikhil-majhi">
+        <img src="https://github.com/nikhil-majhi.png?size=160" width="105" height="105" alt="Nikhil Majhi" />
+      </a>
+      <br />
+      <a href="https://github.com/nikhil-majhi">
+        <img src="https://img.shields.io/badge/@nikhil--majhi-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/nikhil-majhi">Nikhil Majhi</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>Python</code> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
+      <br />
+      <b>One-liner:</b> <i>"Building, learning, and shipping one PR at a time."</i>
+    </td>
+  </tr>
+</table>
 
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/Anugrahsharma72">
+        <img src="https://github.com/Anugrahsharma72.png?size=160" width="105" height="105" alt="Anugrah sharma" />
+      </a>
+      <br />
+      <a href="https://github.com/Anugrahsharma72">
+        <img src="https://img.shields.io/badge/@Anugrahsharma72-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/Anugrahsharma72">Anugrah sharma</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
+      <br />
+      <b>One-liner:</b> <i>"How you spend your day is of course , how you spend your life"</i>
+    </td>
+  </tr>
+</table>
 
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/DishanMohil">
+        <img src="https://github.com/DishanMohil.png?size=160" width="105" height="105" alt="Dishan Mohil" />
+      </a>
+      <br />
+      <a href="https://github.com/DishanMohil">
+        <img src="https://img.shields.io/static/v1?label=&message=@DishanMohil&color=0d1117&style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/DishanMohil">Dishan Mohil</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>C</code> <code>C++</code> <code>Python</code> <code>DSA</code>
+      <br />
+      <b>One-liner:</b> <i>"Building things, breaking problems, learning every day."</i>
+    </td>
+  </tr>
+</table>
 
+<!-- Contributor Card -->
+
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/prakhar81980">
+        <img src="https://github.com/prakhar81980.png?size=160" width="105" height="105" alt="Prakhar Gupta" />
+      </a>
+      <br />
+      <a href="https://github.com/prakhar81980">
+        <img src="https://img.shields.io/static/v1?label=&message=@prakhar81980&color=0d1117&style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/prakhar81980">Prakhar Gupta</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
+      <br />
+      <b>One-liner:</b> <i>"Curious by default, building things one side quest at a time."</i>
+    </td>
+  </tr>
+</table>
+
+<!-- Contributor Card -->
+
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/AryanKumar269">
+        <img src="https://github.com/AryanKumar269.png?size=160" width="105" height="105" alt="Aryan Kumar" />
+      </a>
+      <br />
+      <a href="https://github.com/AryanKumar269">
+        <img src="https://img.shields.io/badge/@AryanKumar269-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/AryanKumar269">Aryan Kumar</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code> <code>C++</code>
+      <br />
+      <b>One-liner:</b> <i>"Debugging life one commit at a time."</i>
+    </td>
+  </tr>
+</table>
+
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/nemetrix15">
+        <img src="https://github.com/nemetrix15.png?size=160" width="105" height="105" alt="Venu S. Wandile" />
+      </a>
+      <br />
+      <a href="https://github.com/nemetrix15">
+        <img src="https://img.shields.io/badge/@nemetrix15-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/nemetrix15">Venu S. Wandile</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
+      <br />
+      <b>One-liner:</b> <i>“You sacrifice other lives so that your own life can continue. That is how animals live. Humans are one-of-a kind creatures that commit suicide.” – Migi</i>
+    </td>
+  </tr>
+</table>
 
       
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/devarun225">
+        <img src="https://github.com/devarun225.png?size=160" width="105" height="105" alt="Varun Singhal" />
+      </a>
+      <br />
+      <a href="https://github.com/devarun225">
+        <img src="https://img.shields.io/static/v1?label=&message=@devarun225&color=0d1117&style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/devarun225">Varun Singhal</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
+      <br />
+      <b>One-liner:</b> <i>"Learning, building, and growing through open source."</i>
+    </td>
+  </tr>
+</table>
+
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/bamanjaynil">
+        <img src="https://github.com/bamanjaynil.png?size=160" width="105" height="105" alt="Jaynil Baman" />
+      </a>
+      <br />
+      <a href="https://github.com/bamanjaynil">
+        <img src="https://img.shields.io/badge/@bamanjaynil-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/bamanjaynil">Jaynil Baman</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>C++</code> <code>TypeScript</code> <code>Python</code> <code>React</code>
+      <br />
+      <b>One-liner:</b> <i>"Shipping clean diffs one commit at a time."</i>
+    </td>
+  </tr>
+</table>
