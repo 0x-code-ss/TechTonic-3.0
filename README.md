@@ -230,10 +230,10 @@
       <br />
       <b>One-liner:</b> <i>"Past is history, tomorrow is mystery but today is a gift, that's why its called the present."</i>
        </td>
-        </tr>
-      </table>
+    </tr>
+  </table>
       
-      <!-- Contributor Card -->
+<!-- Contributor Card -->
 <table>
   <tr>
     <td align="center" width="150">
@@ -256,6 +256,7 @@
        </td>
   </tr>
 </table>
+
 <!-- Contributor Card -->
 <table>
   <tr>
