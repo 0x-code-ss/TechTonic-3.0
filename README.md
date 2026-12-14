@@ -259,6 +259,33 @@
 </table>
 
 <!-- Contributor Card -->
+
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/prakhar81980">
+        <img src="https://github.com/prakhar81980.png?size=160" width="105" height="105" alt="<Prakhar Gupta>" />
+      </a>
+      <br />
+      <a href="https://github.com/prakhar81980">
+        <img src="https://img.shields.io/static/v1?label=&message=@prakhar81980&color=0d1117&style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/prakhar81980">Prakhar Gupta</a></h3>
+      <img src="https://img.shields.io/static/v1?label=&message=@prakhar81980&color=0d1117&style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
+      <br />
+      <b>One-liner:</b> <i>"Curious by default, building things one side quest at a time."</i>
+    </td>
+  </tr>
+</table>
+
+<!-- Contributor Card -->
+
 <table>
   <tr>
     <td align="center" width="150">
@@ -281,6 +308,7 @@
     </td>
   </tr>
 </table>
+
 <!-- Contributor Card -->
 <table>
   <tr>
