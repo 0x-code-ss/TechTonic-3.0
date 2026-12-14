@@ -186,7 +186,29 @@
   </tr>
 </table>
 
-
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/aadikrishna369">
+        <img src="https://github.com/aadikrishna369.png?size=160" width="105" height="105" alt="Aadi Krishna" />
+      </a>
+      <br />
+      <a href="https://github.com/aadikrishna369">
+        <img src="https://img.shields.io/badge/@aadikrishna369-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/aadikrishna369">Aadi Krishna Tripathi</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>Python</code> <code>Pygame</code> <code>HTML</code> <code>C++</code> <code>CSS</code>
+      <br />
+      <b>One-liner:</b> <i>"Past is history, tomorrow is mystery but today is a gift, that's why its called the present."</i>
+    </td>
+  </tr>
+</table>
 
 
 
