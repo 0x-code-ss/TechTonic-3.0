@@ -165,6 +165,30 @@
 <table>
   <tr>
     <td align="center" width="150">
+      <a href="https://github.com/sidDharth26o8">
+        <img src="https://github.com/sidDharth26o8.png?size=160" width="105" height="105" alt="Siddharth" />
+      </a>
+      <br />
+      <a href="https://github.com/sidDharth26o8">
+        <img src="https://img.shields.io/badge/@sidDharth26o8-0d1117?style=flat-square&logo=github&logoColor=white" alt="@sidDharth26o8" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/sidDharth26o8">Siddharth Jain</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-%2726-1f6feb?style=flat-square" alt="OpenCode '26" />
+      <br /><br />
+      <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
+      <br />
+      <b>One-liner:</b> <i>"Living off borrowed time the clock tick faster."</i>
+      </td>
+  </tr>
+</table>
+
+<!-- Contributor Card -->
+  <table>
+  <tr>
+    <td align="center" width="150">
       <a href="https://github.com/Dharani-Dagada">
         <img src="https://github.com/Dharani-Dagada.png?size=160" width="105" height="105" alt="Dharani Dagada" />
       </a>
