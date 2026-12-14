@@ -466,3 +466,26 @@
     </td>
   </tr>
 </table>
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/iec2026-ram">
+        <img src="https://github.com/iec2026-ram.png?size=164" width="105" />
+      </a>
+      <br />
+      <a href="https://github.com/iec2026-ram">
+        <img src="https://img.shields.io/badge/iec2026--ram-0d1117?style=flat-square&logo=github&logoColor=white" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/iec2026-ram">Vamsidhar</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" />
+      <br /><br />
+      <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
+      <br />
+      <b>One-Liner:</b> <i>Building cool stuff on the web!</i>
+    </td>
+  </tr>
+</table>
