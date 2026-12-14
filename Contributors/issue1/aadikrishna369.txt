@@ -1,0 +1,49 @@
+# QUEST 1
+
+The game i choose to analyze is: Bloody hell
+Analyzing in my own way, why it feels so good to play:
+
+1. Visual Magic: The game has a really nicely chose color pallete, but the juicy parts are: 
+                - the white bar shine effect over interactable things (adds a lot to polish and feel)
+                - the small particles that just roam around 
+                - the glow, bloom over things and glow particles subtle coming out of collectibles
+                - silhoutte objects on top of the world with a parallax effect create a depth effect
+                -*the blood pools created on have slight reflections
+                -*the blood pools also have ripple effects when bullets go over them
+                - very subtle footstep decals
+                - every bullet has a trail following it
+                - if a bullet hits a wall, we see debris particles
+
+2. Sound Goodies: The game is packed with sound effects but the parts I like the most are
+                 - A voiceover playing before any major event or fight
+                 - Pitch shifting, i.e the same sfx's pitch is shifted so that it doesn't sounds repetitive to the ear.
+
+3. Movement Matters: the movement feels pretty smooth, i like best the dash mechanic as its not too strict, when in air it snaps the player to
+                    the nearest available position.
+                    - on moving, the player sprite is blurred a little feels like motion blur.
+
+4. Instant Feedback: The game provides feedback instantly adding to the feel of the game:
+                - Whenever hit, all game audio's become dull for some time
+                - On hit, we have screenshake and a red tint on the screen with low saturation but only red channel remains as it is.
+                - when enemies are hit, blood spills out and when low health, it keeps spilling out
+
+5. Little Rewards: Note->The HUD has a skull on top-left that fills up and shows how much regen power we have.
+                - Whenever a succesfull hit lands, the screen shakes a bit and the skull glows, the enemy has a white flash as well.
+
+
+6. Special: The game has a duck with a halo on top, when we need to shoot that halo comes in his hand and bullet come out of it, and when not
+                shooting for some time it goes back as a halo.
+
+# QUEST 2
+
+Name: Aadi Krishna Tripathi
+
+Favourite Games: Dying light, Days gone, Bloody hell, Tekken 7, Broforce, Resident Evil Universe
+
+Have you ever tried making a game before? - Yes, I have made multiple games using python and pygame and really enjoy doing so :D
+
+What are you most excited to learn? - I am most excited to learn godot and step into making proper 3d games. (would like to make really horror ones ..haha)
+
+Got a fun fact, a quirky hobby or an interesting little detail about yourself? We want to hear it!
+
+- Well I am currently playing Ghost of Tsushima and I am starting to learn godot and I am always thinking of ideas for making games..!!
