@@ -229,6 +229,13 @@
       <b>Stack:</b> <code>C++</code> <code>Java</code> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
       <br />
       <b>One-liner:</b> <i>"Enjoying The Journey"</i>
+       </td>
+  </tr>
+</table>
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
       <a href="https://github.com/IntellectDaksh">
         <img src="https://github.com/IntellectDaksh.png?size=160" width="105" height="105" alt="Daksh" />
       </a>
@@ -466,22 +473,47 @@
     </td>
   </tr>
 </table>
+
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/lakshya-garg-iiita">
+        <img src="https://github.com/lakshya-garg-iiita.png?size=160" width="105" height="105" alt="Lakshya Garg" />
+      </a>
+      <br />
+      <a href="https://github.com/lakshya-garg-iiita">
+        <img src="https://img.shields.io/badge/@lakshya--garg--iiita-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/lakshya-garg-iiita">Lakshya Garg</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>C++</code> <code>TypeScript</code> <code>Python</code> <code>React</code>
+      <br />
+      <b>One-liner:</b> <i>"Shipping clean diffs one commit at a time."</i>
+    </td>
+  </tr>
+</table>
+
 <!-- Contributor Card -->
 <table>
   <tr>
     <td align="center" width="150">
       <a href="https://github.com/iec2026-ram">
-        <img src="https://github.com/iec2026-ram.png?size=164" width="105" />
+        <img src="https://github.com/iec2026-ram.png?size=164" width="105" height="105" alt="Vamsidhar" />
       </a>
       <br />
       <a href="https://github.com/iec2026-ram">
-        <img src="https://img.shields.io/badge/iec2026--ram-0d1117?style=flat-square&logo=github&logoColor=white" />
+        <img src="https://img.shields.io/badge/iec2026--ram-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
       </a>
     </td>
     <td width="600">
       <h3><a href="https://github.com/iec2026-ram">Vamsidhar</a></h3>
-      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" />
-      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" />
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
       <br /><br />
       <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
       <br />
