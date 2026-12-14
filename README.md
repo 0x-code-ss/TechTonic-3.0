@@ -280,3 +280,27 @@
     </td>
   </tr>
 </table>
+
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/bamanjaynil">
+        <img src="https://github.com/bamanjaynil.png?size=160" width="105" height="105" alt="Jaynil Baman" />
+      </a>
+      <br />
+      <a href="https://github.com/bamanjaynil">
+        <img src="https://img.shields.io/badge/@bamanjaynil-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/bamanjaynil">Jaynil Baman</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>C++</code> <code>TypeScript</code> <code>Python</code> <code>React</code>
+      <br />
+      <b>One-liner:</b> <i>"Shipping clean diffs one commit at a time."</i>
+    </td>
+  </tr>
+</table>
