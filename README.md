@@ -140,8 +140,7 @@
 <table>
   <tr>
     <td align="center" width="150">
-
-      <a href="https://github.com/0x-code-ss">
+          <a href="https://github.com/0x-code-ss">
         <img src="https://github.com/0x-code-ss.png?size=160" width="105" height="105" alt="Shivansh Singh" />
       </a>
       <br />
@@ -574,7 +573,6 @@
   </tr>
 </table>
 
-
 <!-- Contributor Card -->
 <table>
   <tr>
@@ -599,6 +597,7 @@
   </tr>
 </table>
 
+
 <!-- Contributor Card -->
 <table>
   <tr>
@@ -622,3 +621,5 @@
     </td>
   </tr>
 </table>
+
+
