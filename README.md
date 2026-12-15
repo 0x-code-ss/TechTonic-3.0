@@ -526,7 +526,6 @@
 <table>
   <tr>
     <td align="center" width="150">
-
       <a href="https://github.com/kthaneesh4">
         <img src="https://github.com/kthaneesh4.png?size=160" width="105" height="105" alt="Kudala Thaneesh" />
       </a>
@@ -542,7 +541,6 @@
       <br /><br />
       <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
       <br />
-
       <b>One-liner:</b> <i>"Starting from scratch, turning curiosity into commits."</i>
     </td>
   </tr>
