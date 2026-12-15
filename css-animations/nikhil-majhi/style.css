@@ -1,0 +1,124 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0b1020;
+  --cyan: #38bdf8;
+  --indigo: #818cf8;
+  --violet: #c084fc;
+  --text: #cbd5e1;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, #131b36 0%, var(--bg) 70%);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.loader {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  will-change: transform, opacity;
+}
+
+.ring-outer {
+  width: 150px;
+  height: 150px;
+  border-top-color: var(--cyan);
+  border-right-color: var(--cyan);
+  animation: spin-cw 2.2s cubic-bezier(0.65, 0.05, 0.36, 1) infinite;
+}
+
+.ring-middle {
+  width: 108px;
+  height: 108px;
+  border-bottom-color: var(--indigo);
+  border-left-color: var(--indigo);
+  animation: spin-ccw 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.ring-inner {
+  width: 68px;
+  height: 68px;
+  border-top-color: var(--violet);
+  border-left-color: var(--violet);
+  animation: spin-cw 1.2s cubic-bezier(0.68, -0.35, 0.27, 1.35) infinite;
+}
+
+.core {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  will-change: transform, opacity;
+  animation: pulse 1.6s ease-in-out infinite alternate;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  color: var(--text);
+  animation: fade 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.8);
+    opacity: 0.65;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
