@@ -1,0 +1,34 @@
+QUEST 1: FIND THE SECRET SAUCE! (GAME JUICE)
+========================================
+Chosen Game: Grand Theft Auto V (GTA V)
+
+1. [Visual Magic & Instant Feedback] "WASTED" Slow-Motion & Greyscale Screen Flash
+What happens: The moment your character's health hits zero, the camera dramatically slows down into bullet-time, flashes a sharp white/red tint, shifts the entire screen to desaturated greyscale, and slams the bold red "WASTED" text across the center with a heavy bass thud.
+Why it feels satisfying: Even though you just failed or died, the dramatic slow-motion physics let you watch the ragdoll aftermath in cinematic detail, turning an ordinary mistake into a memorable, almost comedic movie moment rather than a frustrating abrupt reset.
+
+2. [Sound Goodies] Engine Revs, Turbo Flutter & Exhaust Backfire Pops
+What happens: When driving modified sports cars at high speed and letting off the accelerator, the engine lets out crisp turbo blow-off whistles and loud, rapid exhaust backfire pops accompanied by tiny blue flame bursts from the tailpipe.
+Why it feels satisfying: The audio reacts dynamically to your exact throttle input. Hearing the mechanical roar and exhaust crackle gives you an immediate sense of speed and horsepower without even looking at the speedometer.
+
+3. [Movement Matters] Weighty Vehicle Drift, Tire Smoke & Controller/Camera Shake
+What happens: Taking a sharp corner at high speed causes the car's suspension to lean, tires to screech loudly, thick white smoke to billow from the rear wheels, dark skid marks to stay on the asphalt, and a subtle camera shake as the chassis fights for traction.
+Why it feels satisfying: Because four separate cues (visual smoke, persistent tire marks, audio screech, and camera vibration) fire together, driving feels heavy, tactile, and responsive rather than like sliding a weightless box across the screen.
+
+4. [Instant Feedback] Ragdoll Euphoria Physics & Collision Impact
+What happens: Whether crashing a bike at full speed or knocking over objects in the environment, characters and props react with real-time dynamic ragdoll physics instead of stiff pre-recorded animations, accompanied by crunching impact sounds and flying debris.
+Why it feels satisfying: Every collision plays out differently based on angle and speed. That unpredictability makes the world feel physically real and reactive to everything you do.
+
+5. [Little Rewards] Mission Passed Musical Riff & Cash/RP Pop-Up
+What happens: The instant you complete a tough mission or heist, all chaos stops, a triumphant retro synth-guitar riff plays, and a clean gold/green "MISSION PASSED" banner drops in with a ticking tally of your cash and RP rewards.
+Why it feels satisfying: The sudden shift from high-stress action to an iconic celebratory jingle releases all the tension at once, giving a clear, unmistakable reward signal that makes you immediately want to start the next mission.
+
+
+========================================
+QUEST 2: WHO'S BEHIND THE CONTROLLER?
+========================================
+Name: Aryan Rai
+GitHub Username: codewithasr2314
+Favourite Games: GTA V, Hill Climb Racing, Clash of Clans, and Shadow Fight
+Have I tried making a game before?: Not yet — this is my first time diving into GameDev, and I am super excited to build from scratch!
+What I am most excited to learn: How game physics, realistic vehicle handling, satisfying combat animations, and sound effects work together to make a virtual world feel alive.
+Fun Fact / Hobby: Outside of coding and gaming, I am a competitive rifle shooter (won Best Rifle Shooter and qualified for Nationals), love hitting the gym regularly, and enjoy exploring new tech and sports.
