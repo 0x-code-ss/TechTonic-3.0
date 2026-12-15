@@ -1,0 +1,35 @@
+========================================
+QUEST 1: GAME JUICE DISCOVERIES
+Chosen Game: Garena Free Fire
+========================================
+
+1. Headshot Kill Hitmarker & Red Damage Numbers (Visual Magic + Instant Feedback)
+- What happens: Landing a headshot flashes bright red damage numbers above the enemy, pops a sharp red skull/kill badge at the bottom center of the screen, and triggers a distinct metallic "crunch" sound.
+- Why it feels satisfying: The instant visual and audio contrast between a normal white body-shot number and a red headshot number gives immediate confirmation of a high-skill shot during fast gunfights.
+
+2. Gloo Wall Deployment Snap & Dust Burst (Instant Feedback + Movement Matters)
+- What happens: Tapping the Gloo Wall button instantly slams an ice barrier in front of the player with a crisp thud, a brief frost/dust particle burst at the base, and quick placement animation recovery.
+- Why it feels satisfying: Because it deploys with near-zero input delay and clear physical feedback, reactive "sit-up gloo wall" plays feel snappy and responsive under pressure.
+
+3. Zone Shrink Warning & Pulse Border (Sound Goodies + Visual Magic)
+- What happens: When the safe zone starts closing, a subtle radar ping plays, a banner slides in, and the edge of the screen pulses softly if you are outside the circle.
+- Why it feels satisfying: It builds tension cleanly without cluttering the center of the screen, keeping your focus on movement and positioning.
+
+4. Booyah! Victory Screen Slow-Mo & Banner Slam (Little Rewards)
+- What happens: Eliminating the final opponent briefly slows down the camera on the last hit before slamming a gold "BOOYAH!" emblem onto the screen with triumphant brass/synth audio.
+- Why it feels satisfying: That split-second slow-motion freeze lets the final clutch moment sink in before celebrating the win.
+
+5. Knockdown & Squad Wipe Chain Chimes (Sound Goodies + Instant Feedback)
+- What happens: Knocking down multiple enemies in quick succession escalates the kill-feed icons (Double Kill, Triple Kill, Quadra Kill) with progressively punchier audio chimes.
+- Why it feels satisfying: The rising pitch and layered banners create momentum that pushes you to keep moving and finish the squad wipe.
+
+
+========================================
+QUEST 2: WHO'S BEHIND THE CONTROLLER?
+========================================
+
+- Name: Yug Patni
+- Favourite Games: Garena Free Fire, Fall Guys, Minecraft, and Call of Duty: Warzone
+- Have you ever tried making a game before?: Not a full game yet, though I have built small interactive projects and experimented with Android apps and web UIs.
+- What are you most excited to learn?: How game loops, physics, camera juice, and audio feedback work together under the hood to make simple mechanics feel great to play.
+- Fun fact / hobby: Outside coding and competitive programming, I make short-form physics and comedy reels, watch anime like Berserk and Horimiya, and hit the gym.

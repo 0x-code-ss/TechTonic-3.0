@@ -1,0 +1,72 @@
+## QUEST 1
+
+I spent a lot of time playing the game and reached over 900m.
+
+## QUEST 2
+
+Based on formal defintions, I will be writing them in my own words below:
+
+1. Coyote Time =>
+    - It is a trick by which players have about 0.1-0.2s to jump from air normally after jumping 
+      from ground.
+    - We keep track of the instant player leaves ground and begin a timer, if player tries
+      to jump during that duration we let it happen - coyote jump, if the timer runs out then the 
+      player can no longer jump.
+    - Plaformers use it to make it a little less challegning and strict for players.
+    - It lowers the difficulty little bit and significantly lessens the frustrations caused
+      by giving the player a second chance if they miss their ground jump.
+
+2. Jump Buffering =>
+    - It is when we press the jump key a few frames before the character lands and the 
+      character still jumps.
+    - It adds to the smoothness of the game, and makes the game less harsh to the player.
+    - To implement it, whenever player presses the jump key, we start a COUNTDOWN timer of about 0.1s
+      then if the player comes under contant with ground and the timer is not over, then we make the 
+      player jump, else not.
+    - It makes the controls feel more responsive because it makes the jump keypress not go to
+      waste and makes the game less harsh giving the player more control over their character.
+
+3. Variable Jump Height => 
+    - A mechanic when the height of the characters jump depends on how long the jump key is pressed.
+    - A way to implement it is using "Variable Gravity Multiplier" i.e if the Jump Key is pressed reduce the gravity 
+      that the character experiences and when not pressed increase the gravity, so it falls faster.
+    - Holding the jump key makes it jump a set amount heigher - determined by the reduced gravity
+    - This mechanic adds to user control and responsiveness and also makes it more possible puzzles and obstacles.
+
+4. Air Control =>
+    - It is the influence on characters horizontal movement due to being in air.
+    - Usually, games multiply the ground physics by a AIR CONTROL FACTOR from 0 to 1, so acceleration changes.
+    - Air control can also have velocity capping so player cannot gain infinite momentum.
+    - Better air control(higher air control factor) increases precision, responsiveness and game feel. It makes the player 
+      control more smoother.
+
+5. Player Feedback & Game Feel=>
+    - Player feedback is the game's response to a player's input
+    - Game feel (or game juice) is how responsive, physical, and alive those moment-to-moment interactions feel.
+    - together they help create an immersive and engaging game loop.
+
+6. Level Design & Difficulty
+- Good level design introduces challenges gradually by teaching mechanics in safe environments before raising the stakes 
+  and it encourages the player to play again by keeping failure fast, fair, and easy-to-restart gameplay.
+
+
+## QUEST 3
+
+The game - Celeste Classic is a classic platformer with loads of polish elements.
+
+- The moving rectangular clounds and atmospheric white particles waving around add to the feel of the game and help in not making the game 
+  feel static if the player is not moving.
+
+- It has coyote time, jump buffering and variable jump height.
+- It has a good air control.
+- It has really well polished and smooth wall jumps which are hard to make feel smooth.
+- The dashing feels smooth with the hair color of celeste changing and the particle effects emerging.
+- The various obstacles are introduced in a proper fashion not creating much rage (although it still is pretty tough 😅)
+- Celeste looking up when pressing W is a nice detail.
+
+[X] However the movement doesnt really clicks well, with the arrow keys and Z,X,C keys. I was not accustomed to this key mapping at all and took
+    me a bunch of tries to get used to it.
+
+## QUEST 4
+
+The image asked is attached.
