@@ -1,0 +1,25 @@
+1. Coyote Time
+
+Its the tiny fraction of time, usually a few milliseconds till which a game usually a platformer allows the player to jump even after losing contact
+
+2. Jump Buffering
+
+It is quite similar to Coyote Time and its like when in midair and jump action triggered, if the player lands in time as in before the set buffer has expired, then the jump executes the instant the player character touches the ground, else nothing happens.
+
+3. Variable Jump Height
+
+This is there to give players the option to jump variable units depending upon how long the player presses the jump button
+
+4. Air Control
+
+It is the amount of by how much you can change the course of your player character while mid Air
+
+5. layer Feedback & Game Feel
+
+It is the response given by the game to the players actions in the form of animations, sound effects, effects
+
+6. Level Design & Difficulty
+
+A good game is one which increases difficulty gradually, and good design is one which teaches the game mechanics one by one in good fashion
+
+
