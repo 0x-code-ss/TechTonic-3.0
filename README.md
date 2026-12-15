@@ -643,3 +643,27 @@
     </td>
   </tr>
 </table>
+
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/shloksangwan">
+        <img src="https://github.com/shloksangwan.png?size=160" width="105" height="105" alt="Shlok Sangwan" />
+      </a>
+      <br />
+      <a href="https://github.com/shloksangwan">
+        <img src="https://img.shields.io/badge/@shloksangwan-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/shloksangwan">Shlok Sangwan</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>JavaScript</code> <code>Node.js</code> <code>Express</code> <code>SQL</code>
+      <br />
+      <b>One-liner:</b> <i>"First-year CSE (AI) student who builds web apps with Node.js and Express."</i>
+    </td>
+  </tr>
+</table>
