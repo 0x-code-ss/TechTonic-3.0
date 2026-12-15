@@ -1,0 +1,30 @@
+QUEST 2: WHO'S BEHIND THE CONTROLLER?
+
+Name: Hritika Singh (@hritikaaaaa)
+Favourite games: Subway Surfers
+Have I tried making a game before? No, never. This is my first time.
+What I'm most excited to learn: Game mechanics, and building a playable prototype from scratch.
+Fun fact about me: I love syncing multi-track music mashups.
+
+
+QUEST 1: THE SECRET SAUCE OF SUBWAY SURFERS
+
+1. Visual magic
+What happens: Activating a hoverboard or a jetpack.
+Why it feels satisfying: The whole dynamic of the run changes so easily. A simple running lane suddenly turns into a completely different lane to play in.
+
+2. Sound goodies
+What happens: Collecting coins, and picking up a special power.
+Why it feels satisfying: The chiming sound of the coins feels real, so every coin feels like an actual reward.
+
+3. Movement matters
+What happens: The character responds instantly without lagging, and you can cancel a jump midway.
+Why it feels satisfying: You have full control over his or her movement, so every move feels like it's in your hands.
+
+4. Instant feedback
+What happens: When you stumble a little on a train or an obstacle, the police officer appears behind you almost instantly.
+Why it feels satisfying: It raises the tension immediately. One small mistake and you're suddenly being chased, so you feel the danger right away.
+
+5. Little rewards
+What happens: Completing the daily word hunt, or popping a score multiplier.
+Why it feels satisfying: It's satisfying to watch your score getting multiplied. These constant micro-celebrations boost your motivation just before you set a new high score.
