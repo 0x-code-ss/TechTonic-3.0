@@ -620,4 +620,26 @@
   </tr>
 </table>
 
-
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/hritikaaaaa">
+        <img src="https://github.com/hritikaaaaa.png?size=160" width="105" height="105" alt="Hritika Singh" />
+      </a>
+      <br />
+      <a href="https://github.com/hritikaaaaa">
+        <img src="https://img.shields.io/badge/@hritikaaaaa-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/hritikaaaaa">Hritika Singh</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>C</code> <code>C++</code>
+      <br />
+      <b>One-liner:</b> <i>"Somewhere between figuring it out and figuring myself out."</i>
+    </td>
+  </tr>
+</table>
