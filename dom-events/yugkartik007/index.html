@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WD-03 — Keyboard Event Visualizer | yugkartik007</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Keyboard Event Visualizer</h1>
+    <p class="subtitle">Press any key — see <code>event.key</code>, <code>event.code</code>, and active modifiers in real time</p>
+
+    <section class="card" aria-live="polite">
+      <h2>Current Key</h2>
+      <div class="key-display">
+        <div class="key-row">
+          <span class="key-label">event.key</span>
+          <span class="key-value" id="key-value">—</span>
+        </div>
+        <div class="key-row">
+          <span class="key-label">event.code</span>
+          <span class="key-value" id="code-value">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <h2>Active Modifiers</h2>
+      <div class="modifiers" id="modifiers">
+        <span class="mod" data-mod="Shift">Shift</span>
+        <span class="mod" data-mod="Control">Control</span>
+        <span class="mod" data-mod="Alt">Alt</span>
+        <span class="mod" data-mod="Meta">Meta</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>History (last 5)</h2>
+      <div class="history" id="history" aria-live="polite">
+        <span class="history-placeholder">Press a key to start…</span>
+      </div>
+    </section>
+
+    <p class="hint">Try: <kbd>Space</kbd> <kbd>Enter</kbd> <kbd>Escape</kbd> <kbd>Shift</kbd> <kbd>Control</kbd> <kbd>Alt</kbd> <kbd>Meta</kbd> <kbd>ArrowUp</kbd> — any key works</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
