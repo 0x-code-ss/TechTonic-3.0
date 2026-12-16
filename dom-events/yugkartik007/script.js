@@ -172,7 +172,19 @@
         if (key.empty) {
           const spacer = document.createElement('div');
           spacer.className = 'kb-key empty';
-          spacer.style.gridColumn = `span ${key.wide || 1}`;
+          // Map to 60-column system
+          const wideMap = {
+            0.5: 2,
+            1.25: 5,
+            1.5: 6,
+            1.75: 7,
+            2: 8,
+            2.25: 9,
+            2.75: 11,
+            6.25: 25,
+          };
+          const cols = wideMap[key.wide] || (key.wide * 4) || 4;
+          spacer.style.gridColumn = `span ${cols}`;
           keyboardMap.appendChild(spacer);
           return;
         }
@@ -184,9 +196,19 @@
         btn.dataset.code = key.code;
         btn.setAttribute('aria-label', key.label || key.code);
         if (key.wide !== false) {
-          const wideClass = `wide-${String(key.wide).replace('.', '-')}`;
-          btn.classList.add(wideClass);
-          btn.style.gridColumn = `span ${key.wide}`;
+          // Map to 60-column system: 1u = 4 cols
+          const wideMap = {
+            0.5: 2,    // 0.5u
+            1.25: 5,   // 1.25u
+            1.5: 6,    // 1.5u
+            1.75: 7,   // 1.75u
+            2: 8,      // 2u
+            2.25: 9,   // 2.25u
+            2.75: 11,  // 2.75u
+            6.25: 25,  // 6.25u (spacebar)
+          };
+          const cols = wideMap[key.wide] || (key.wide * 4);
+          btn.classList.add(`wide-${cols}`);
         }
 
         const label = document.createElement('span');

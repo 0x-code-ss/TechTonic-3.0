@@ -711,14 +711,8 @@
   /* ── Modifier Keys ── */
   .modifiers-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: var(--space-3);
-  }
-  @media (max-width: 700px) {
-    .modifiers-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 480px) {
-    .modifiers-grid { grid-template-columns: 1fr; }
   }
 
   .mod-key {
@@ -954,11 +948,12 @@
   }
   .keyboard-map {
     display: grid;
-    grid-template-columns: repeat(15, 1fr);
-    gap: 4px;
+    /* Use 60 columns for precise fractional control (15 keys * 4 = 60 units) */
+    grid-template-columns: repeat(60, 1fr);
+    gap: 3px;
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
-    min-width: 900px;
+    min-width: 960px;
   }
   .kb-key {
     display: flex;
@@ -982,6 +977,8 @@
     position: relative;
     transform-style: preserve-3d;
     cursor: default;
+    /* Default 1u key = 4 columns (60 cols / 15 keys = 4) */
+    grid-column: span 4;
   }
   .kb-key::before {
     content: '';
@@ -1001,12 +998,12 @@
     color: var(--color-fg-subtle);
     opacity: 0.35;
   }
-  .kb-key.wide { grid-column: span 2; }
-  .kb-key.wide-1-5 { grid-column: span 1.5; }
-  .kb-key.wide-1-75 { grid-column: span 1.75; }
-  .kb-key.wide-2-25 { grid-column: span 2.25; }
-  .kb-key.wide-2-75 { grid-column: span 2.75; }
-  .kb-key.wide-6-25 { grid-column: span 6.25; }
+  .kb-key.wide { grid-column: span 8; }
+  .kb-key.wide-1-5 { grid-column: span 6; }
+  .kb-key.wide-1-75 { grid-column: span 7; }
+  .kb-key.wide-2-25 { grid-column: span 9; }
+  .kb-key.wide-2-75 { grid-column: span 11; }
+  .kb-key.wide-6-25 { grid-column: span 25; }
   .kb-key:hover {
     box-shadow: var(--shadow-kb-key-hover);
     transform: translateY(-2px);
@@ -1033,7 +1030,7 @@
     box-shadow: var(--shadow-kb-key-active);
   }
   .kb-key.locked::after { color: var(--keycap-active-text); opacity: 0.5; }
-  .kb-key.empty { background: transparent; border: none; box-shadow: none; pointer-events: none; }
+  .kb-key.empty { background: transparent; border: none; box-shadow: none; pointer-events: none; grid-column: span 4; }
 
   /* Keyboard Legend */
   .keyboard-legend {
