@@ -1,127 +1,387 @@
-/* WD-03 — Keyboard Event Visualizer script
+/* WD-03 — Keyboard Event Visualizer | Professional Edition
  * Author: yugkartik007
- * Vanilla JS, no dependencies, handles all key types cleanly
+ * Realistic Keyboard Map + Left/Right Modifiers + CapsLock + Polish
  */
 
 (function () {
   'use strict';
 
-  // DOM elements
+  // ── DOM ELEMENTS ────────────────────────────────────────
+  const keyDisplay = document.getElementById('key-display');
   const keyValueEl = document.getElementById('key-value');
   const codeValueEl = document.getElementById('code-value');
-  const modifiersEl = document.getElementById('modifiers');
-  const historyEl = document.getElementById('history');
+  const whichValueEl = document.getElementById('which-value');
+  const locationValueEl = document.getElementById('location-value');
+  const keycapEl = document.getElementById('keycap');
+  const keycapFaceEl = keycapEl?.querySelector('.keycap-face');
+  const keyMetaEl = document.getElementById('key-meta');
+  const metaRepeatEl = document.getElementById('meta-repeat');
+  const metaTimeEl = document.getElementById('meta-time');
+  const metaComposeEl = document.getElementById('meta-compose');
+  const modifiersGrid = document.getElementById('modifiers-grid');
+  const historyList = document.getElementById('history-list');
+  const clearHistoryBtn = document.getElementById('clear-history');
+  const keyCountEl = document.getElementById('key-count');
+  const keyboardMap = document.getElementById('keyboard-map');
 
-  // State
-  const activeModifiers = new Set();
+  // ── STATE ───────────────────────────────────────────────
+  const activeModifiers = new Map(); // key: "ControlLeft", value: { pressed: true, element }
   const history = [];
-  const MAX_HISTORY = 5;
+  const MAX_HISTORY = 10;
+  let keyPressCount = 0;
+  const pressedKeycaps = new Set(); // for keyboard map
 
-  // Modifier key mapping
-  const MODIFIER_MAP = {
-    Shift: 'Shift',
-    Control: 'Control',
-    Alt: 'Alt',
-    Meta: 'Meta',
-  };
+  // ── KEYBOARD LAYOUT DATA ────────────────────────────────
+  // Based on standard ANSI 104-key layout
+  const KEYBOARD_LAYOUT = [
+    // Row 1: Function keys
+    [
+      { code: 'Escape', label: 'Esc', wide: false },
+      { empty: true, wide: 0.5 },
+      { code: 'F1', label: 'F1', wide: false },
+      { code: 'F2', label: 'F2', wide: false },
+      { code: 'F3', label: 'F3', wide: false },
+      { code: 'F4', label: 'F4', wide: false },
+      { empty: true, wide: 0.5 },
+      { code: 'F5', label: 'F5', wide: false },
+      { code: 'F6', label: 'F6', wide: false },
+      { code: 'F7', label: 'F7', wide: false },
+      { code: 'F8', label: 'F8', wide: false },
+      { empty: true, wide: 0.5 },
+      { code: 'F9', label: 'F9', wide: false },
+      { code: 'F10', label: 'F10', wide: false },
+      { code: 'F11', label: 'F11', wide: false },
+      { code: 'F12', label: 'F12', wide: false },
+      { empty: true, wide: 0.5 },
+      { code: 'PrintScreen', label: 'PrtSc', wide: false },
+      { code: 'ScrollLock', label: 'ScrlLk', wide: false },
+      { code: 'Pause', label: 'Pause', wide: false },
+    ],
+    // Row 2: Numbers
+    [
+      { code: 'Backquote', label: '`', wide: false, shiftLabel: '~' },
+      { code: 'Digit1', label: '1', wide: false, shiftLabel: '!' },
+      { code: 'Digit2', label: '2', wide: false, shiftLabel: '@' },
+      { code: 'Digit3', label: '3', wide: false, shiftLabel: '#' },
+      { code: 'Digit4', label: '4', wide: false, shiftLabel: '$' },
+      { code: 'Digit5', label: '5', wide: false, shiftLabel: '%' },
+      { code: 'Digit6', label: '6', wide: false, shiftLabel: '^' },
+      { code: 'Digit7', label: '7', wide: false, shiftLabel: '&' },
+      { code: 'Digit8', label: '8', wide: false, shiftLabel: '*' },
+      { code: 'Digit9', label: '9', wide: false, shiftLabel: '(' },
+      { code: 'Digit0', label: '0', wide: false, shiftLabel: ')' },
+      { code: 'Minus', label: '-', wide: false, shiftLabel: '_' },
+      { code: 'Equal', label: '=', wide: false, shiftLabel: '+' },
+      { code: 'Backspace', label: 'Backspace', wide: 2 },
+    ],
+    // Row 3: Tab row
+    [
+      { code: 'Tab', label: 'Tab', wide: 1.5 },
+      { code: 'KeyQ', label: 'Q', wide: false },
+      { code: 'KeyW', label: 'W', wide: false },
+      { code: 'KeyE', label: 'E', wide: false },
+      { code: 'KeyR', label: 'R', wide: false },
+      { code: 'KeyT', label: 'T', wide: false },
+      { code: 'KeyY', label: 'Y', wide: false },
+      { code: 'KeyU', label: 'U', wide: false },
+      { code: 'KeyI', label: 'I', wide: false },
+      { code: 'KeyO', label: 'O', wide: false },
+      { code: 'KeyP', label: 'P', wide: false },
+      { code: 'BracketLeft', label: '[', wide: false, shiftLabel: '{' },
+      { code: 'BracketRight', label: ']', wide: false, shiftLabel: '}' },
+      { code: 'Backslash', label: '\\', wide: 1.5, shiftLabel: '|' },
+    ],
+    // Row 4: CapsLock row
+    [
+      { code: 'CapsLock', label: 'Caps', wide: 1.75, isMod: true },
+      { code: 'KeyA', label: 'A', wide: false },
+      { code: 'KeyS', label: 'S', wide: false },
+      { code: 'KeyD', label: 'D', wide: false },
+      { code: 'KeyF', label: 'F', wide: false },
+      { code: 'KeyG', label: 'G', wide: false },
+      { code: 'KeyH', label: 'H', wide: false },
+      { code: 'KeyJ', label: 'J', wide: false },
+      { code: 'KeyK', label: 'K', wide: false },
+      { code: 'KeyL', label: 'L', wide: false },
+      { code: 'Semicolon', label: ';', wide: false, shiftLabel: ':' },
+      { code: 'Quote', label: "'", wide: false, shiftLabel: '"' },
+      { code: 'Enter', label: 'Enter', wide: 2.25 },
+    ],
+    // Row 5: Shift row
+    [
+      { code: 'ShiftLeft', label: 'Shift', wide: 2.25, isMod: true },
+      { code: 'KeyZ', label: 'Z', wide: false },
+      { code: 'KeyX', label: 'X', wide: false },
+      { code: 'KeyC', label: 'C', wide: false },
+      { code: 'KeyV', label: 'V', wide: false },
+      { code: 'KeyB', label: 'B', wide: false },
+      { code: 'KeyN', label: 'N', wide: false },
+      { code: 'KeyM', label: 'M', wide: false },
+      { code: 'Comma', label: ',', wide: false, shiftLabel: '<' },
+      { code: 'Period', label: '.', wide: false, shiftLabel: '>' },
+      { code: 'Slash', label: '/', wide: false, shiftLabel: '?' },
+      { code: 'ShiftRight', label: 'Shift', wide: 2.75, isMod: true },
+    ],
+    // Row 6: Bottom row
+    [
+      { code: 'ControlLeft', label: 'Ctrl', wide: 1.25, isMod: true },
+      { code: 'MetaLeft', label: 'Win', wide: 1.25, isMod: true },
+      { code: 'AltLeft', label: 'Alt', wide: 1.25, isMod: true },
+      { code: 'Space', label: '', wide: 6.25 },
+      { code: 'AltRight', label: 'Alt', wide: 1.25, isMod: true },
+      { code: 'MetaRight', label: 'Win', wide: 1.25, isMod: true },
+      { code: 'ControlRight', label: 'Ctrl', wide: 1.25, isMod: true },
+      { empty: true, wide: 0.5 },
+    ],
+  ];
 
-  // Prettify key for display (handle Space, etc.)
+  // ── KEYCODE TO KEYBOARD MAP INDEX ───────────────────────
+  // Build a lookup: code -> { row, col, element }
+  const keyMapElements = new Map();
+
+  // ── FORMATTERS ──────────────────────────────────────────
   function formatKey(key) {
     if (key === ' ') return 'Space';
-    if (key === 'Escape') return 'Escape';
-    if (key === 'Enter') return 'Enter';
-    if (key === 'Tab') return 'Tab';
-    if (key === 'Backspace') return 'Backspace';
-    if (key === 'Delete') return 'Delete';
-    if (key === 'ArrowUp') return 'ArrowUp';
-    if (key === 'ArrowDown') return 'ArrowDown';
-    if (key === 'ArrowLeft') return 'ArrowLeft';
-    if (key === 'ArrowRight') return 'ArrowRight';
-    if (key === 'CapsLock') return 'CapsLock';
-    if (key === 'ContextMenu') return 'ContextMenu';
-    if (key === 'PrintScreen') return 'PrintScreen';
-    if (key === 'ScrollLock') return 'ScrollLock';
-    if (key === 'Pause') return 'Pause';
-    if (key === 'Insert') return 'Insert';
-    if (key === 'Home') return 'Home';
-    if (key === 'End') return 'End';
-    if (key === 'PageUp') return 'PageUp';
-    if (key === 'PageDown') return 'PageDown';
-    if (key === 'NumLock') return 'NumLock';
-    if (key.startsWith('F') && /^F\d+$/.test(key)) return key;
-    return key;
+    const special = {
+      Escape: 'Escape', Enter: 'Enter', Tab: 'Tab', Backspace: 'Backspace',
+      Delete: 'Delete', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→',
+      CapsLock: 'CapsLock', ContextMenu: 'Menu', PrintScreen: 'PrtSc',
+      ScrollLock: 'ScrlLk', Pause: 'Pause', Insert: 'Ins', Home: 'Home',
+      End: 'End', PageUp: 'PgUp', PageDown: 'PgDn', NumLock: 'NumLk',
+      Control: 'Ctrl', Meta: 'Win', Alt: 'Alt', Shift: 'Shift',
+    };
+    return special[key] || (key.length === 1 ? key.toUpperCase() : key);
   }
 
-  // Update modifier display
-  function updateModifiers() {
-    document.querySelectorAll('.mod').forEach((el) => {
-      const mod = el.dataset.mod;
-      if (activeModifiers.has(mod)) {
-        el.classList.add('active');
-      } else {
-        el.classList.remove('active');
-      }
+  function formatCode(code) {
+    return code;
+  }
+
+  function formatLocation(location) {
+    const loc = { 0: 'Standard', 1: 'Left', 2: 'Right', 3: 'Numpad' };
+    return loc[location] || 'Standard';
+  }
+
+  function formatTime(ts) {
+    const d = new Date(ts);
+    return d.toLocaleTimeString(undefined, { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit', fractionalSecondDigits: 3 });
+  }
+
+  // ── KEYBOARD MAP RENDERING ──────────────────────────────
+  function renderKeyboardMap() {
+    keyboardMap.innerHTML = '';
+    KEYBOARD_LAYOUT.forEach((row, rowIdx) => {
+      row.forEach((key, colIdx) => {
+        if (key.empty) {
+          const spacer = document.createElement('div');
+          spacer.className = 'kb-key empty';
+          spacer.style.gridColumn = `span ${key.wide || 1}`;
+          keyboardMap.appendChild(spacer);
+          return;
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'kb-key';
+        if (key.isMod) btn.classList.add('mod');
+        btn.dataset.code = key.code;
+        btn.dataset.key = key.code;
+        btn.setAttribute('aria-label', key.label || key.code);
+        if (key.wide !== false) {
+          btn.classList.add(`wide-${String(key.wide).replace('.', '-')}`);
+          btn.style.gridColumn = `span ${key.wide}`;
+        }
+
+        const label = document.createElement('span');
+        label.className = 'kb-label';
+        label.textContent = key.label || key.code.replace('Key', '').replace('Digit', '');
+        btn.appendChild(label);
+
+        if (key.shiftLabel) {
+          const shiftLabel = document.createElement('span');
+          shiftLabel.className = 'kb-shift-label';
+          shiftLabel.textContent = key.shiftLabel;
+          shiftLabel.style.fontSize = '0.5rem';
+          shiftLabel.style.opacity = '0.5';
+          shiftLabel.style.position = 'absolute';
+          shiftLabel.style.top = '2px';
+          shiftLabel.style.right = '2px';
+          btn.appendChild(shiftLabel);
+        }
+
+        btn.addEventListener('click', () => simulateKeyPress(key.code));
+        keyboardMap.appendChild(btn);
+        keyMapElements.set(key.code, { element: btn, row: rowIdx, col: colIdx });
+      });
     });
   }
 
-  // Add to history
-  function addToHistory(key) {
-    // Remove placeholder if present
-    const placeholder = historyEl.querySelector('.history-placeholder');
-    if (placeholder) placeholder.remove();
+  function simulateKeyPress(code) {
+    // Find the key event properties for this code
+    const event = new KeyboardEvent('keydown', { code, bubbles: true });
+    window.dispatchEvent(event);
+  }
 
-    // Create history item
-    const item = document.createElement('span');
-    item.className = 'history-item';
-    item.textContent = key;
-    historyEl.insertBefore(item, historyEl.firstChild);
+  // ── MODIFIER TRACKING ───────────────────────────────────
+  function updateModifier(code, pressed) {
+    const existing = activeModifiers.get(code);
+    if (pressed) {
+      if (!existing) {
+        const el = modifiersGrid.querySelector(`[data-code="${code}"]`);
+        if (el) {
+          activeModifiers.set(code, { pressed: true, element: el });
+          el.classList.add('active');
+          el.setAttribute('aria-pressed', 'true');
+        }
+      }
+    } else {
+      if (existing) {
+        activeModifiers.delete(code);
+        existing.element.classList.remove('active');
+        existing.element.setAttribute('aria-pressed', 'false');
+      }
+    }
+    updateKeyCount();
+  }
 
-    // Trim to MAX_HISTORY
-    while (historyEl.children.length > MAX_HISTORY) {
-      historyEl.removeChild(historyEl.lastChild);
+  function updateCapsLock(pressed) {
+    const el = modifiersGrid.querySelector('[data-code="CapsLock"]');
+    if (el) {
+      if (pressed) {
+        el.classList.add('locked');
+        el.setAttribute('aria-pressed', 'true');
+      } else {
+        el.classList.remove('locked');
+        el.setAttribute('aria-pressed', 'false');
+      }
+    }
+    // Also update keyboard map
+    const mapEl = keyMapElements.get('CapsLock');
+    if (mapEl) {
+      if (pressed) mapEl.element.classList.add('locked');
+      else mapEl.element.classList.remove('locked');
     }
   }
 
-  // Handle keydown
-  function onKeyDown(e) {
-    // Update modifier state
-    if (MODIFIER_MAP[e.key]) {
-      activeModifiers.add(MODIFIER_MAP[e.key]);
-      updateModifiers();
-    }
-
-    // Display key and code
+  // ── KEY DISPLAY UPDATE ──────────────────────────────────
+  function updateKeyDisplay(e) {
     const displayKey = formatKey(e.key);
+    const displayCode = formatCode(e.code);
+    const displayWhich = e.which || e.keyCode || '—';
+    const displayLocation = formatLocation(e.location);
+
     keyValueEl.textContent = displayKey;
     keyValueEl.classList.add('pressed');
-    codeValueEl.textContent = e.code;
+    keyValueEl.removeAttribute('data-placeholder');
 
-    // Clear pressed class after animation
+    codeValueEl.textContent = displayCode;
+    whichValueEl.textContent = displayWhich;
+    locationValueEl.textContent = displayLocation;
+
+    // Keycap visual
+    if (keycapFaceEl) {
+      keycapFaceEl.textContent = displayKey.length > 4 ? displayKey.slice(0, 4) : displayKey;
+    }
+    keycapEl.classList.add('active');
+
+    // Meta info
+    metaRepeatEl.textContent = e.repeat ? 'true' : 'false';
+    metaTimeEl.textContent = formatTime(e.timeStamp);
+    metaComposeEl.textContent = e.isComposing ? 'true' : 'false';
+    keyMetaEl.hidden = false;
+
+    // Clear pressed states after animation
     setTimeout(() => {
       keyValueEl.classList.remove('pressed');
-    }, 150);
+      keycapEl.classList.remove('active');
+    }, 200);
 
-    // Add to history (only for non-modifier keys, or all keys if you prefer)
-    if (!MODIFIER_MAP[e.key]) {
-      addToHistory(displayKey);
+    // Keyboard map visual
+    const mapEl = keyMapElements.get(e.code);
+    if (mapEl) {
+      mapEl.element.classList.add('active');
+      pressedKeycaps.add(e.code);
+      setTimeout(() => {
+        mapEl.element.classList.remove('active');
+        pressedKeycaps.delete(e.code);
+      }, 200);
     }
   }
 
-  // Handle keyup
+  // ── HISTORY ─────────────────────────────────────────────
+  function addToHistory(e) {
+    const displayKey = formatKey(e.key);
+    const time = formatTime(e.timeStamp);
+
+    const empty = historyList.querySelector('.history-empty');
+    if (empty) empty.remove();
+
+    const item = document.createElement('div');
+    item.className = 'history-item animate-in';
+    item.innerHTML = `
+      <span class="history-key">${displayKey}</span>
+      <span class="history-time" style="font-size:0.65rem;opacity:0.5;margin-left:8px;font-family:var(--font-mono);">${time}</span>
+    `;
+    historyList.insertBefore(item, historyList.firstChild);
+
+    while (historyList.children.length > MAX_HISTORY) {
+      historyList.removeChild(historyList.lastChild);
+    }
+  }
+
+  function clearHistory() {
+    historyList.innerHTML = '<div class="history-empty">Press keys to see history…</div>';
+  }
+
+  // ── KEY COUNT ───────────────────────────────────────────
+  function updateKeyCount() {
+    keyPressCount++;
+    keyCountEl.textContent = `${keyPressCount} key${keyPressCount !== 1 ? 's' : ''} pressed`;
+  }
+
+  // ── EVENT HANDLERS ──────────────────────────────────────
+  function onKeyDown(e) {
+    // Modifier keys
+    const modifierCodes = ['ControlLeft', 'ControlRight', 'ShiftLeft', 'ShiftRight', 'AltLeft', 'AltRight', 'MetaLeft', 'MetaRight'];
+    if (modifierCodes.includes(e.code)) {
+      updateModifier(e.code, true);
+    }
+
+    // CapsLock toggle
+    if (e.code === 'CapsLock') {
+      const isLocked = e.getModifierState('CapsLock');
+      updateCapsLock(isLocked);
+    }
+
+    updateKeyDisplay(e);
+    addToHistory(e);
+    updateKeyCount();
+  }
+
   function onKeyUp(e) {
-    if (MODIFIER_MAP[e.key]) {
-      activeModifiers.delete(MODIFIER_MAP[e.key]);
-      updateModifiers();
+    const modifierCodes = ['ControlLeft', 'ControlRight', 'ShiftLeft', 'ShiftRight', 'AltLeft', 'AltRight', 'MetaLeft', 'MetaRight'];
+    if (modifierCodes.includes(e.code)) {
+      updateModifier(e.code, false);
     }
   }
 
-  // Attach listeners
-  window.addEventListener('keydown', onKeyDown);
-  window.addEventListener('keyup', onKeyUp);
+  // ── INIT ────────────────────────────────────────────────
+  function init() {
+    renderKeyboardMap();
+    clearHistoryBtn.addEventListener('click', clearHistory);
 
-  // Cleanup on unload (not strictly needed but good practice)
-  window.addEventListener('beforeunload', () => {
-    window.removeEventListener('keydown', onKeyDown);
-    window.removeEventListener('keyup', onKeyUp);
-  });
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+
+    // Focus management for accessibility
+    document.addEventListener('click', () => {
+      document.body.focus();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();

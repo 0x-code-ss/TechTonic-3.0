@@ -4,46 +4,157 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WD-03 — Keyboard Event Visualizer | yugkartik007</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <h1>Keyboard Event Visualizer</h1>
-    <p class="subtitle">Press any key — see <code>event.key</code>, <code>event.code</code>, and active modifiers in real time</p>
-
-    <section class="card" aria-live="polite">
-      <h2>Current Key</h2>
-      <div class="key-display">
-        <div class="key-row">
-          <span class="key-label">event.key</span>
-          <span class="key-value" id="key-value">—</span>
-        </div>
-        <div class="key-row">
-          <span class="key-label">event.code</span>
-          <span class="key-value" id="code-value">—</span>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="8" width="28" height="20" rx="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M6 14h20M6 19h14M6 24h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Keyboard Event Visualizer</h1>
+          <p class="tagline">Real-time <code>event.key</code> · <code>event.code</code> · Modifier States</p>
         </div>
       </div>
-    </section>
-
-    <section class="card" aria-live="polite">
-      <h2>Active Modifiers</h2>
-      <div class="modifiers" id="modifiers">
-        <span class="mod" data-mod="Shift">Shift</span>
-        <span class="mod" data-mod="Control">Control</span>
-        <span class="mod" data-mod="Alt">Alt</span>
-        <span class="mod" data-mod="Meta">Meta</span>
+      <div class="header-right">
+        <span class="badge" id="key-count">0 keys pressed</span>
       </div>
-    </section>
+    </header>
 
-    <section class="card">
-      <h2>History (last 5)</h2>
-      <div class="history" id="history" aria-live="polite">
-        <span class="history-placeholder">Press a key to start…</span>
-      </div>
-    </section>
+    <main class="main">
+      <section class="panel primary" aria-live="polite" aria-label="Current key press">
+        <div class="panel-header">
+          <h2>Active Key</h2>
+          <span class="pulse" aria-hidden="true"></span>
+        </div>
+        <div class="key-display" id="key-display">
+          <div class="key-main">
+            <div class="key-row">
+              <span class="key-label">event.key</span>
+              <span class="key-value" id="key-value" data-placeholder="Press any key">—</span>
+            </div>
+            <div class="key-row">
+              <span class="key-label">event.code</span>
+              <span class="key-value code" id="code-value" data-placeholder="Press any key">—</span>
+            </div>
+            <div class="key-row">
+              <span class="key-label">event.which</span>
+              <span class="key-value code" id="which-value" data-placeholder="Press any key">—</span>
+            </div>
+            <div class="key-row">
+              <span class="key-label">location</span>
+              <span class="key-value code" id="location-value" data-placeholder="Press any key">—</span>
+            </div>
+          </div>
+          <div class="key-visual" id="key-visual" aria-hidden="true">
+            <kbd class="keycap" id="keycap">
+              <span class="keycap-face" aria-hidden="true">?</span>
+              <span class="keycap-side" aria-hidden="true"></span>
+              <span class="keycap-front" aria-hidden="true"></span>
+            </kbd>
+          </div>
+        </div>
+        <div class="key-meta" id="key-meta" hidden>
+          <span class="meta-item"><strong>repeat:</strong> <span id="meta-repeat">false</span></span>
+          <span class="meta-item"><strong>timeStamp:</strong> <span id="meta-time">0</span></span>
+          <span class="meta-item"><strong>isComposing:</strong> <span id="meta-compose">false</span></span>
+        </div>
+      </section>
 
-    <p class="hint">Try: <kbd>Space</kbd> <kbd>Enter</kbd> <kbd>Escape</kbd> <kbd>Shift</kbd> <kbd>Control</kbd> <kbd>Alt</kbd> <kbd>Meta</kbd> <kbd>ArrowUp</kbd> — any key works</p>
-  </main>
+      <section class="panel secondary" aria-live="polite" aria-label="Modifier keys">
+        <div class="panel-header">
+          <h2>Modifier Keys</h2>
+        </div>
+        <div class="modifiers-grid" id="modifiers-grid">
+          <button class="mod-key" data-mod="Control" data-side="left" data-code="ControlLeft" type="button" aria-pressed="false">
+            <span class="mod-name">Control</span>
+            <span class="mod-side">Left</span>
+            <span class="mod-code">ControlLeft</span>
+            <span class="mod-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="mod-key" data-mod="Control" data-side="right" data-code="ControlRight" type="button" aria-pressed="false">
+            <span class="mod-name">Control</span>
+            <span class="mod-side">Right</span>
+            <span class="mod-code">ControlRight</span>
+            <span class="mod-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="mod-key" data-mod="Shift" data-side="left" data-code="ShiftLeft" type="button" aria-pressed="false">
+            <span class="mod-name">Shift</span>
+            <span class="mod-side">Left</span>
+            <span class="mod-code">ShiftLeft</span>
+            <span class="mod-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="mod-key" data-mod="Shift" data-side="right" data-code="ShiftRight" type="button" aria-pressed="false">
+            <span class="mod-name">Shift</span>
+            <span class="mod-side">Right</span>
+            <span class="mod-code">ShiftRight</span>
+            <span class="mod-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="mod-key" data-mod="Alt" data-side="left" data-code="AltLeft" type="button" aria-pressed="false">
+            <span class="mod-name">Alt</span>
+            <span class="mod-side">Left</span>
+            <span class="mod-code">AltLeft</span>
+            <span class="mod-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="mod-key" data-mod="Alt" data-side="right" data-code="AltRight" type="button" aria-pressed="false">
+            <span class="mod-name">Alt</span>
+            <span class="mod-side">Right</span>
+            <span class="mod-code">AltRight</span>
+            <span class="mod-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="mod-key" data-mod="Meta" data-side="left" data-code="MetaLeft" type="button" aria-pressed="false">
+            <span class="mod-name">Meta</span>
+            <span class="mod-side">Left</span>
+            <span class="mod-code">MetaLeft</span>
+            <span class="mod-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="mod-key" data-mod="Meta" data-side="right" data-code="MetaRight" type="button" aria-pressed="false">
+            <span class="mod-name">Meta</span>
+            <span class="mod-side">Right</span>
+            <span class="mod-code">MetaRight</span>
+            <span class="mod-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="mod-key" data-mod="CapsLock" data-side="" data-code="CapsLock" type="button" aria-pressed="false">
+            <span class="mod-name">CapsLock</span>
+            <span class="mod-code">CapsLock</span>
+            <span class="mod-indicator" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel secondary" aria-live="polite" aria-label="Key history">
+        <div class="panel-header">
+          <h2>Recent Keys (last 10)</h2>
+          <button class="clear-btn" id="clear-history" type="button" aria-label="Clear history">Clear</button>
+        </div>
+        <div class="history-list" id="history-list" role="log" aria-live="polite">
+          <div class="history-empty">Press keys to see history…</div>
+        </div>
+      </section>
+
+      <section class="panel tertiary">
+        <div class="panel-header">
+          <h2>Keyboard Map</h2>
+          <div class="keyboard-legend" aria-hidden="true">
+            <span class="legend-item"><kbd class="legend-key"></kbd> Pressed</span>
+            <span class="legend-item"><kbd class="legend-key mod"></kbd> Modifier</span>
+          </div>
+        </div>
+        <div class="keyboard-map" id="keyboard-map" aria-label="Visual keyboard showing pressed keys"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Press any key — <kbd>Space</kbd> <kbd>Enter</kbd> <kbd>Escape</kbd> <kbd>Shift</kbd> <kbd>Control</kbd> <kbd>Alt</kbd> <kbd>Meta</kbd> <kbd>ArrowUp</kbd> — works with all keys</p>
+      <p class="credit">WD-03 · yugkartik007</p>
+    </footer>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

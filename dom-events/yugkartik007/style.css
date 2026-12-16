@@ -1,245 +1,660 @@
-/* WD-03 — Keyboard Event Visualizer styles
+/* WD-03 — Keyboard Event Visualizer | Professional Edition
  * Author: yugkartik007
- * Pure CSS, no frameworks, clean and responsive
+ * Design System + Realistic Keyboard Map + Polished Interactions
  */
 
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer reset, tokens, base, components, layout, utilities, animations;
+
+/* ── RESET ────────────────────────────────────────────── */
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  img, picture, video, canvas, svg { display: block; max-width: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { background: none; border: none; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
 }
 
-:root {
-  --bg: #0b1020;
-  --bg-elevated: #121a35;
-  --fg: #e8edf5;
-  --muted: #6b7a9e;
-  --accent: #4cc9f0;
-  --accent-dim: rgba(76, 201, 240, 0.15);
-  --mod-active: #f72585;
-  --mod-active-bg: rgba(247, 37, 133, 0.18);
-  --border: rgba(255, 255, 255, 0.08);
-  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  --mono: "SF Mono", "Fira Code", "JetBrains Mono", ui-monospace, monospace;
-  --radius: 12px;
-}
-
-@media (prefers-color-scheme: light) {
+/* ── TOKENS ───────────────────────────────────────────── */
+@layer tokens {
   :root {
-    --bg: #f5f7fb;
-    --bg-elevated: #ffffff;
-    --fg: #1a1f2e;
-    --muted: #5a6580;
-    --accent: #007acc;
-    --accent-dim: rgba(0, 122, 204, 0.12);
-    --mod-active: #d63384;
-    --mod-active-bg: rgba(214, 51, 132, 0.15);
-    --border: rgba(0, 0, 0, 0.06);
-    --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    /* Color - Dark (default) */
+    --color-bg: #0a0e17;
+    --color-bg-elevated: #111722;
+    --color-bg-hover: #181f2e;
+    --color-surface: #0e141e;
+    --color-surface-hover: #151d2c;
+    --color-border: #1f2a3e;
+    --color-border-strong: #2d3a4f;
+
+    --color-fg: #e8ecf3;
+    --color-fg-muted: #8b95a8;
+    --color-fg-subtle: #5c687a;
+
+    --color-accent: #00d4aa;
+    --color-accent-dim: rgba(0, 212, 170, 0.12);
+    --color-accent-strong: #00e8bb;
+    --color-accent-glow: rgba(0, 212, 170, 0.35);
+
+    --color-warn: #ffb84d;
+    --color-warn-dim: rgba(255, 184, 77, 0.12);
+
+    --color-danger: #ff5c5c;
+    --color-danger-dim: rgba(255, 92, 92, 0.12);
+
+    --color-mod-active: #00d4aa;
+    --color-mod-active-bg: rgba(0, 212, 170, 0.16);
+    --color-mod-active-border: rgba(0, 212, 170, 0.4);
+    --color-mod-locked: #ffb84d;
+    --color-mod-locked-bg: rgba(255, 184, 77, 0.16);
+
+    /* Realistic keycap colors */
+    --color-keycap-bg: #1e2634;
+    --color-keycap-bg-light: #252f3f;
+    --color-keycap-border: #2a3548;
+    --color-keycap-shadow: #080c14;
+    --color-keycap-highlight: rgba(255,255,255,0.08);
+    --color-keycap-active: #00d4aa;
+    --color-keycap-active-text: #0a0e17;
+    --color-keycap-active-shadow: #008a6c;
+    --color-keycap-text: #c8d0e0;
+    --color-keycap-text-dim: #7a8698;
+
+    /* Modifier key colors */
+    --color-mod-bg: #1a2230;
+    --color-mod-bg-hover: #212b3d;
+    --color-mod-active-bg: rgba(0, 212, 170, 0.18);
+    --color-mod-active-border: rgba(0, 212, 170, 0.5);
+
+    /* Typography */
+    --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", "Consolas", monospace;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-size-xs: 0.6875rem;   /* 11px */
+    --font-size-sm: 0.8125rem;   /* 13px */
+    --font-size-base: 0.9375rem; /* 15px */
+    --font-size-lg: 1.125rem;    /* 18px */
+    --font-size-xl: 1.5rem;      /* 24px */
+    --font-size-2xl: 2.25rem;    /* 36px */
+    --font-size-3xl: 3.5rem;     /* 56px */
+
+    /* Spacing */
+    --space-1: 0.25rem;  /* 4px */
+    --space-2: 0.5rem;   /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.5rem;   /* 24px */
+    --space-6: 2rem;     /* 32px */
+    --space-8: 3rem;     /* 48px */
+
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+
+    /* Shadows - realistic depth */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 1px 1px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.35), 0 2px 4px rgba(0,0,0,0.2);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.4), 0 4px 8px rgba(0,0,0,0.25);
+    --shadow-xl: 0 20px 48px rgba(0,0,0,0.5), 0 8px 16px rgba(0,0,0,0.3);
+    --shadow-glow: 0 0 24px var(--color-accent-glow), 0 0 48px rgba(0,212,170,0.15);
+    --shadow-mod-glow: 0 0 20px var(--color-mod-active-glow, rgba(0,212,170,0.4));
+    /* Keycap specific shadows */
+    --shadow-keycap: 0 4px 0 var(--color-keycap-shadow), 0 6px 16px rgba(0,0,0,0.4), inset 0 1px 0 var(--color-keycap-highlight), inset 0 -1px 0 rgba(0,0,0,0.3);
+    --shadow-keycap-hover: 0 5px 0 var(--color-keycap-shadow), 0 8px 20px rgba(0,0,0,0.45), inset 0 1px 0 var(--color-keycap-highlight), inset 0 -1px 0 rgba(0,0,0,0.3);
+    --shadow-keycap-active: 0 2px 0 var(--color-keycap-active-shadow), 0 4px 12px rgba(0,212,170,0.35), inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.2);
+    --shadow-kb-key: 0 2px 0 var(--color-keycap-shadow), 0 3px 8px rgba(0,0,0,0.35), inset 0 1px 0 var(--color-keycap-highlight);
+    --shadow-kb-key-hover: 0 3px 0 var(--color-keycap-shadow), 0 5px 12px rgba(0,0,0,0.4), inset 0 1px 0 var(--color-keycap-highlight);
+    --shadow-kb-key-active: 0 1px 0 var(--color-keycap-active-shadow), 0 2px 8px rgba(0,212,170,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+
+    /* Transitions */
+    --transition-fast: 80ms ease-out;
+    --transition-base: 150ms ease-out;
+    --transition-smooth: 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-spring: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Layout */
+    --max-width: 1040px;
+    --header-height: 72px;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --color-bg: #f5f7fb;
+      --color-bg-elevated: #ffffff;
+      --color-bg-hover: #edf0f6;
+      --color-surface: #fafbfd;
+      --color-surface-hover: #f0f3f8;
+      --color-border: #d8dce6;
+      --color-border-strong: #c0c8d8;
+
+      --color-fg: #1a1f2e;
+      --color-fg-muted: #5a6580;
+      --color-fg-subtle: #8b95a8;
+
+      --color-accent: #009678;
+      --color-accent-dim: rgba(0, 150, 120, 0.1);
+      --color-accent-strong: #00a884;
+      --color-accent-glow: rgba(0, 150, 120, 0.25);
+
+      --color-warn: #d48800;
+      --color-warn-dim: rgba(212, 136, 0, 0.1);
+
+      --color-danger: #dc2626;
+      --color-danger-dim: rgba(220, 38, 38, 0.1);
+
+      --color-mod-active: #009678;
+      --color-mod-active-bg: rgba(0, 150, 120, 0.12);
+      --color-mod-active-border: rgba(0, 150, 120, 0.3);
+
+      --color-keycap-bg: #e8ebf2;
+      --color-keycap-bg-light: #f0f3fa;
+      --color-keycap-border: #c8cdd8;
+      --color-keycap-shadow: #b8bed0;
+      --color-keycap-highlight: rgba(255,255,255,0.9);
+      --color-keycap-active: #009678;
+      --color-keycap-active-text: #ffffff;
+      --color-keycap-active-shadow: #006b54;
+      --color-keycap-text: #3a4358;
+      --color-keycap-text-dim: #7a8398;
+
+      --color-mod-bg: #f0f3f8;
+      --color-mod-bg-hover: #e5e9f2;
+      --color-mod-active-bg: rgba(0, 150, 120, 0.14);
+      --color-mod-active-border: rgba(0, 150, 120, 0.4);
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.06), 0 1px 1px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.06);
+      --shadow-xl: 0 20px 48px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.08);
+      --shadow-glow: 0 0 24px var(--color-accent-glow), 0 0 48px rgba(0,150,120,0.1);
+      --shadow-keycap: 0 3px 0 var(--color-keycap-shadow), 0 5px 12px rgba(0,0,0,0.12), inset 0 1px 0 var(--color-keycap-highlight), inset 0 -1px 0 rgba(0,0,0,0.05);
+      --shadow-keycap-hover: 0 4px 0 var(--color-keycap-shadow), 0 7px 16px rgba(0,0,0,0.15), inset 0 1px 0 var(--color-keycap-highlight), inset 0 -1px 0 rgba(0,0,0,0.05);
+      --shadow-keycap-active: 0 2px 0 var(--color-keycap-active-shadow), 0 4px 12px rgba(0,150,120,0.3), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.08);
+      --shadow-kb-key: 0 2px 0 var(--color-keycap-shadow), 0 3px 8px rgba(0,0,0,0.1), inset 0 1px 0 var(--color-keycap-highlight);
+      --shadow-kb-key-hover: 0 3px 0 var(--color-keycap-shadow), 0 5px 12px rgba(0,0,0,0.12), inset 0 1px 0 var(--color-keycap-highlight);
+      --shadow-kb-key-active: 0 1px 0 var(--color-keycap-active-shadow), 0 2px 8px rgba(0,150,120,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --transition-fast: 0ms;
+      --transition-base: 0ms;
+      --transition-smooth: 0ms;
+      --transition-spring: 0ms;
+    }
   }
 }
 
-html, body {
-  height: 100%;
+/* ── BASE ─────────────────────────────────────────────── */
+@layer base {
+  html { font-size: 16px; }
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    display: flex;
+    flex-direction: column;
+  }
+  code { font-family: var(--font-mono); font-size: 0.9em; }
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    padding: 0.15em 0.5em;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
 }
 
-body {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--mono);
-  font-size: 16px;
-  line-height: 1.5;
-  padding: 24px;
+/* ── COMPONENTS ───────────────────────────────────────── */
+@layer components {
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-fg);
+    transition: all var(--transition-fast);
+  }
+  .btn:hover { background: var(--color-surface-hover); border-color: var(--color-border-strong); }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+  .btn-ghost { background: transparent; }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border-color: transparent;
+  }
+  .btn-primary:hover { background: var(--color-accent-strong); box-shadow: var(--shadow-glow); }
+
+  /* Panels */
+  .panel {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+    overflow: hidden;
+  }
+  .panel:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-lg); }
+  .panel.primary { border-color: var(--color-accent); box-shadow: var(--shadow-md), var(--shadow-glow); }
+  .panel.primary:hover { box-shadow: var(--shadow-lg), var(--shadow-glow); }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .panel-header h2 {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-fg-muted);
+  }
+
+  .pulse {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.15); } }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-accent-dim);
+  }
+
+  /* Key Value Display */
+  .key-value {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-md);
+    min-width: 180px;
+    text-align: center;
+    letter-spacing: 0.02em;
+    transition: all var(--transition-fast);
+    border: 1px solid transparent;
+  }
+  .key-value.code { font-size: var(--font-size-xl); color: var(--color-fg); background: var(--color-surface); border-color: var(--color-border); }
+  .key-value.pressed {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    box-shadow: var(--shadow-glow);
+    animation: keyFlash var(--transition-smooth);
+  }
+  @keyframes keyFlash { 0% { transform: scale(1); } 30% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+  .key-value:not(.code):empty::before,
+  .key-value:not(.code)[data-placeholder]::before { content: attr(data-placeholder); color: var(--color-fg-subtle); background: var(--color-surface); }
+
+  /* Mod Key Buttons - Professional realistic style */
+  .mod-key {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    min-width: 96px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: linear-gradient(180deg, var(--color-mod-bg) 0%, var(--color-surface) 100%);
+    color: var(--color-fg-muted);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--color-keycap-highlight);
+  }
+  .mod-key::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, var(--color-mod-active) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+  }
+  .mod-key .mod-name { font-size: var(--font-size-sm); font-weight: 600; z-index: 1; }
+  .mod-key .mod-side { font-size: var(--font-size-xs); color: var(--color-fg-subtle); text-transform: uppercase; letter-spacing: 0.05em; z-index: 1; }
+  .mod-key .mod-code { font-family: var(--font-mono); font-size: var(--font-size-xs); color: var(--color-fg-subtle); z-index: 1; }
+  .mod-key .mod-indicator {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-fast);
+    z-index: 1;
+  }
+  .mod-key:hover { border-color: var(--color-border-strong); background: linear-gradient(180deg, var(--color-mod-bg-hover) 0%, var(--color-surface-hover) 100%); box-shadow: var(--shadow-md), inset 0 1px 0 var(--color-keycap-highlight); }
+  .mod-key.active {
+    color: var(--color-mod-active);
+    background: linear-gradient(180deg, var(--color-mod-active-bg) 0%, var(--color-surface) 100%);
+    border-color: var(--color-mod-active-border);
+    box-shadow: var(--shadow-md), var(--shadow-mod-glow), inset 0 1px 0 var(--color-keycap-highlight);
+  }
+  .mod-key.active::before { opacity: 0.12; }
+  .mod-key.active .mod-indicator {
+    background: var(--color-mod-active);
+    border-color: var(--color-mod-active);
+    box-shadow: 0 0 8px var(--color-mod-active), 0 0 16px var(--color-mod-active);
+  }
+  .mod-key.locked {
+    color: var(--color-mod-locked);
+    background: linear-gradient(180deg, var(--color-mod-locked-bg) 0%, var(--color-surface) 100%);
+    border-color: rgba(255,184,77,0.3);
+  }
+  .mod-key.locked .mod-indicator {
+    background: var(--color-mod-locked);
+    border-color: var(--color-mod-locked);
+    box-shadow: 0 0 8px var(--color-mod-locked), 0 0 16px var(--color-mod-locked);
+    animation: modPulse 1.5s ease-in-out infinite;
+  }
+  @keyframes modPulse { 0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); } 50% { opacity: 1; transform: translateX(-50%) scale(1.2); } }
+
+  /* History */
+  .history-list { display: flex; flex-wrap: wrap; gap: var(--space-2); min-height: 60px; }
+  .history-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-fg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    animation: historyEnter var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+  }
+  @keyframes historyEnter { from { opacity: 0; transform: translateY(-8px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .history-empty { color: var(--color-fg-subtle); font-style: italic; font-size: var(--font-size-sm); width: 100%; text-align: center; padding: var(--space-4); }
+
+  /* Key Visual - Realistic 3D Keycap */
+  .keycap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 88px;
+    height: 88px;
+    padding: 0 var(--space-5);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    color: var(--color-keycap-text);
+    background: linear-gradient(180deg, var(--color-keycap-bg) 0%, var(--color-keycap-bg-light) 100%);
+    border: 1px solid var(--color-keycap-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-keycap);
+    transition: all var(--transition-fast);
+    user-select: none;
+    position: relative;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+  .keycap::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: calc(var(--radius-md) - 2px);
+    background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .keycap-face {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.3);
+  }
+  .keycap-side,
+  .keycap-front {
+    position: absolute;
+    background: var(--color-keycap-shadow);
+    pointer-events: none;
+  }
+  .keycap-side {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    background: linear-gradient(180deg, var(--color-keycap-shadow) 0%, var(--color-keycap-border) 100%);
+  }
+  .keycap-front {
+    bottom: -4px;
+    left: 2px;
+    right: 2px;
+    height: 4px;
+    border-radius: 0 0 calc(var(--radius-md) - 2px) calc(var(--radius-md) - 2px);
+    background: var(--color-keycap-shadow);
+    transform: translateY(0);
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+    opacity: 0;
+  }
+  .keycap:hover {
+    box-shadow: var(--shadow-keycap-hover);
+    transform: translateY(-1px);
+  }
+  .keycap:active,
+  .keycap.active {
+    background: linear-gradient(180deg, var(--color-keycap-active) 0%, color-mix(in srgb, var(--color-keycap-active) 80%, black) 100%);
+    color: var(--color-keycap-active-text);
+    border-color: var(--color-keycap-active);
+    box-shadow: var(--shadow-keycap-active);
+    transform: translateY(3px);
+    animation: keycapPress var(--transition-smooth);
+  }
+  .keycap:active .keycap-side,
+  .keycap.active .keycap-side {
+    height: 1px;
+    background: var(--color-keycap-active-shadow);
+  }
+  .keycap:active .keycap-front,
+  .keycap.active .keycap-front {
+    transform: translateY(3px);
+    opacity: 1;
+    background: var(--color-keycap-active-shadow);
+  }
+  @keyframes keycapPress { 0% { transform: translateY(0); } 30% { transform: translateY(3px); } 100% { transform: translateY(3px); } }
+
+  /* Keyboard Map - Realistic Keys */
+  .keyboard-map {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 3px;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    padding: var(--space-2);
+    background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg-elevated) 100%);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: inset 0 1px 0 var(--color-keycap-highlight), var(--shadow-sm);
+  }
+  .kb-key {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    min-width: 44px;
+    padding: var(--space-1);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    color: var(--color-keycap-text);
+    background: linear-gradient(180deg, var(--color-keycap-bg) 0%, var(--color-keycap-bg-light) 100%);
+    border: 1px solid var(--color-keycap-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-kb-key);
+    transition: all var(--transition-fast);
+    user-select: none;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+  .kb-key::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: calc(var(--radius-sm) - 1px);
+    background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.04) 50%, transparent 100%);
+    pointer-events: none;
+  }
+  .kb-key::after {
+    content: attr(data-code);
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: 0.5rem;
+    font-weight: 400;
+    color: var(--color-fg-subtle);
+    opacity: 0.4;
+  }
+  .kb-key.wide { grid-column: span 2; }
+  .kb-key.wide-1-5 { grid-column: span 1.5; }
+  .kb-key.wide-2-25 { grid-column: span 2.25; }
+  .kb-key.wide-2-75 { grid-column: span 2.75; }
+  .kb-key.wide-6-25 { grid-column: span 6.25; }
+  .kb-key:hover {
+    box-shadow: var(--shadow-kb-key-hover);
+    transform: translateY(-1px);
+    z-index: 1;
+  }
+  .kb-key.active {
+    background: linear-gradient(180deg, var(--color-keycap-active) 0%, color-mix(in srgb, var(--color-keycap-active) 80%, black) 100%);
+    color: var(--color-keycap-active-text);
+    border-color: var(--color-keycap-active);
+    box-shadow: var(--shadow-kb-key-active);
+    transform: translateY(1px);
+  }
+  .kb-key.active::after { color: var(--color-keycap-active-text); opacity: 0.6; }
+  .kb-key.mod { border-color: var(--color-mod-active); }
+  .kb-key.mod.active { border-color: var(--color-mod-active); }
+  .kb-key.empty { background: transparent; border: none; box-shadow: none; pointer-events: none; }
+
+  /* Keyboard Legend */
+  .keyboard-legend {
+    display: flex;
+    gap: var(--space-4);
+    font-size: var(--font-size-xs);
+    color: var(--color-fg-muted);
+    font-family: var(--font-mono);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .legend-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: var(--color-keycap-text);
+    background: linear-gradient(180deg, var(--color-keycap-bg) 0%, var(--color-keycap-bg-light) 100%);
+    border: 1px solid var(--color-keycap-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-kb-key);
+  }
+  .legend-key.mod { border-color: var(--color-mod-active); }
+
+  /* Meta row */
+  .key-meta { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--font-size-xs); color: var(--color-fg-muted); font-family: var(--font-mono); }
+  .meta-item { display: flex; align-items: center; gap: var(--space-2); }
+
+  /* Clear button */
+  .clear-btn {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all var(--transition-fast);
+  }
+  .clear-btn:hover { color: var(--color-danger); background: var(--color-danger-dim); border-color: var(--color-danger-dim); }
 }
 
-.container {
-  width: 100%;
-  max-width: 560px;
+/* ── LAYOUT ───────────────────────────────────────────── */
+@layer layout {
+  .app { display: flex; flex-direction: column; min-height: 100vh; max-width: var(--max-width); width: 100%; margin: 0 auto; padding: var(--space-5) var(--space-4); }
+  .header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+  .header-left { display: flex; align-items: center; gap: var(--space-3); }
+  .logo { width: 40px; height: 40px; color: var(--color-accent); flex-shrink: 0; }
+  .header h1 { font-size: var(--font-size-xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .tagline { font-size: var(--font-size-sm); color: var(--color-fg-muted); margin-top: var(--space-1); }
+  .header-right { display: flex; align-items: center; gap: var(--space-3); }
+  .main { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .main { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .main { grid-template-columns: 1.3fr 1fr; } }
+  .panel.primary { grid-column: 1 / -1; }
+  .panel.secondary { }
+  .panel.tertiary { grid-column: 1 / -1; }
+  .footer { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border); text-align: center; color: var(--color-fg-muted); font-size: var(--font-size-sm); }
+  .footer p + p { margin-top: var(--space-2); }
+  .credit { font-family: var(--font-mono); font-size: var(--font-size-xs); color: var(--color-fg-subtle); }
+  .key-display { display: grid; gap: var(--space-4); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 600px) { .key-display { grid-template-columns: 1fr auto; } }
+  .key-main { display: grid; gap: var(--space-3); }
+  .key-row { display: grid; grid-template-columns: 100px 1fr; align-items: center; gap: var(--space-3); }
+  .key-label { font-size: var(--font-size-sm); font-weight: 500; color: var(--color-fg-muted); font-family: var(--font-mono); }
+  .key-visual { display: flex; align-items: center; justify-content: center; }
 }
 
-h1 {
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  font-weight: 700;
-  text-align: center;
-  margin-bottom: 4px;
-  letter-spacing: -0.02em;
+/* ── UTILITIES ────────────────────────────────────────── */
+@layer utilities {
+  .hidden { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 }
 
-.subtitle {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin-bottom: 32px;
-  font-family: inherit;
+/* ── ANIMATIONS ───────────────────────────────────────── */
+@layer animations {
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-in { animation: fadeIn var(--transition-smooth) forwards; }
+  .animate-slide { animation: slideUp var(--transition-smooth) forwards; }
 }
 
-.card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: var(--card-shadow);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  border-color: rgba(76, 201, 240, 0.3);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-}
-
-.card h2 {
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin-bottom: 16px;
-}
-
-.key-display {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.key-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.key-label {
-  font-size: 0.8rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.key-value {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-dim);
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-family: var(--mono);
-  min-width: 120px;
-  text-align: right;
-  word-break: break-all;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.key-value.pressed {
-  background: var(--accent);
-  color: var(--bg);
-  animation: keyFlash 0.15s ease-out;
-}
-
-@keyframes keyFlash {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.02); }
-  100% { transform: scale(1); }
-}
-
-.modifiers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.mod {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 80px;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--muted);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  transition: all 0.1s ease;
-  user-select: none;
-}
-
-.mod.active {
-  color: var(--mod-active);
-  background: var(--mod-active-bg);
-  border-color: var(--mod-active);
-  box-shadow: 0 0 16px rgba(247, 37, 133, 0.35);
-  transform: scale(1.02);
-}
-
-.history {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  min-height: 44px;
-}
-
-.history-item {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 72px;
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--fg);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  font-family: var(--mono);
-  animation: historyEnter 0.2s ease-out;
-}
-
-@keyframes historyEnter {
-  from { opacity: 0; transform: translateY(-8px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.history-placeholder {
-  color: var(--muted);
-  font-style: italic;
-  font-family: inherit;
-}
-
-.hint {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.8rem;
-  margin-top: 16px;
-  font-family: inherit;
-}
-
-.hint kbd {
-  display: inline-block;
-  padding: 2px 8px;
-  margin: 0 2px;
-  font-size: 0.75em;
-  font-family: var(--mono);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-@media (max-width: 480px) {
-  .key-value { font-size: 1.25rem; }
-  .mod { min-width: 70px; padding: 8px 12px; }
-  .history-item { min-width: 64px; padding: 6px 10px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .key-value, .mod, .history-item { animation: none; transition: none; }
-}
+/* ── KEYBOARD LAYOUT DATA (embedded in HTML) ──────────── */
