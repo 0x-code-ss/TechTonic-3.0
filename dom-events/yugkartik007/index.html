@@ -6,38 +6,56 @@
   <title>WD-03 — Keyboard Event Visualizer | yugkartik007</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Ambient background layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
   <div class="app">
     <header class="header">
       <div class="header-left">
-        <svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="2" y="8" width="28" height="20" rx="3" stroke="currentColor" stroke-width="2"/>
-          <path d="M6 14h20M6 19h14M6 24h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
+        <div class="logo-wrap" aria-hidden="true">
+          <svg class="logo" viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="8" width="28" height="20" rx="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M6 14h20M6 19h14M6 24h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="logo-glow"></span>
+        </div>
         <div>
           <h1>Keyboard Event Visualizer</h1>
           <p class="tagline">Real-time <code>event.key</code> · <code>event.code</code> · Modifier States</p>
         </div>
       </div>
       <div class="header-right">
-        <span class="badge" id="key-count">0 keys pressed</span>
+        <span class="badge" id="key-count">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>0 keys pressed</span>
+        </span>
       </div>
     </header>
 
     <main class="main">
-      <section class="panel primary" aria-live="polite" aria-label="Current key press">
+      <!-- Primary Panel: Active Key -->
+      <section class="panel primary glass" aria-live="polite" aria-label="Current key press">
         <div class="panel-header">
           <h2>Active Key</h2>
-          <span class="pulse" aria-hidden="true"></span>
+          <span class="pulse-ring" aria-hidden="true"><span class="pulse-dot"></span></span>
         </div>
+        
         <div class="key-display" id="key-display">
           <div class="key-main">
             <div class="key-row">
               <span class="key-label">event.key</span>
-              <span class="key-value" id="key-value" data-placeholder="Press any key">—</span>
+              <div class="key-value-wrap">
+                <span class="key-value" id="key-value" data-placeholder="Press any key">—</span>
+              </div>
             </div>
             <div class="key-row">
               <span class="key-label">event.code</span>
@@ -52,106 +70,196 @@
               <span class="key-value code" id="location-value" data-placeholder="Press any key">—</span>
             </div>
           </div>
+          
           <div class="key-visual" id="key-visual" aria-hidden="true">
-            <kbd class="keycap" id="keycap">
-              <span class="keycap-face" aria-hidden="true">?</span>
-              <span class="keycap-side" aria-hidden="true"></span>
-              <span class="keycap-front" aria-hidden="true"></span>
-            </kbd>
+            <div class="keycap-3d" id="keycap-3d">
+              <div class="keycap-face" id="keycap-face">
+                <span class="keycap-text" id="keycap-text">?</span>
+              </div>
+              <div class="keycap-side"></div>
+              <div class="keycap-front"></div>
+              <div class="keycap-top-gloss"></div>
+            </div>
+            <div class="keycap-shadow" id="keycap-shadow"></div>
           </div>
         </div>
+        
         <div class="key-meta" id="key-meta" hidden>
-          <span class="meta-item"><strong>repeat:</strong> <span id="meta-repeat">false</span></span>
-          <span class="meta-item"><strong>timeStamp:</strong> <span id="meta-time">0</span></span>
-          <span class="meta-item"><strong>isComposing:</strong> <span id="meta-compose">false</span></span>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">repeat</span>
+              <span class="meta-value" id="meta-repeat">false</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">timeStamp</span>
+              <span class="meta-value" id="meta-time">0</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">isComposing</span>
+              <span class="meta-value" id="meta-compose">false</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="panel secondary" aria-live="polite" aria-label="Modifier keys">
+      <!-- Secondary Panel: Modifiers -->
+      <section class="panel secondary glass" aria-live="polite" aria-label="Modifier keys">
         <div class="panel-header">
           <h2>Modifier Keys</h2>
+          <div class="mod-summary" id="mod-summary" aria-hidden="true">
+            <span class="mod-count">0</span> active
+          </div>
         </div>
         <div class="modifiers-grid" id="modifiers-grid">
           <button class="mod-key" data-mod="Control" data-side="left" data-code="ControlLeft" type="button" aria-pressed="false">
-            <span class="mod-name">Control</span>
-            <span class="mod-side">Left</span>
+            <div class="mod-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="12,12 12,16 14,16"/></svg>
+            </div>
+            <div class="mod-info">
+              <span class="mod-name">Control</span>
+              <span class="mod-side">Left</span>
+            </div>
             <span class="mod-code">ControlLeft</span>
-            <span class="mod-indicator" aria-hidden="true"></span>
+            <span class="mod-indicator" aria-hidden="true"><span class="indicator-dot"></span></span>
           </button>
           <button class="mod-key" data-mod="Control" data-side="right" data-code="ControlRight" type="button" aria-pressed="false">
-            <span class="mod-name">Control</span>
-            <span class="mod-side">Right</span>
+            <div class="mod-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="12,12 12,16 14,16"/></svg>
+            </div>
+            <div class="mod-info">
+              <span class="mod-name">Control</span>
+              <span class="mod-side">Right</span>
+            </div>
             <span class="mod-code">ControlRight</span>
-            <span class="mod-indicator" aria-hidden="true"></span>
+            <span class="mod-indicator" aria-hidden="true"><span class="indicator-dot"></span></span>
           </button>
           <button class="mod-key" data-mod="Shift" data-side="left" data-code="ShiftLeft" type="button" aria-pressed="false">
-            <span class="mod-name">Shift</span>
-            <span class="mod-side">Left</span>
+            <div class="mod-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><polyline points="21 11 17 15 21 19"/></svg>
+            </div>
+            <div class="mod-info">
+              <span class="mod-name">Shift</span>
+              <span class="mod-side">Left</span>
+            </div>
             <span class="mod-code">ShiftLeft</span>
-            <span class="mod-indicator" aria-hidden="true"></span>
+            <span class="mod-indicator" aria-hidden="true"><span class="indicator-dot"></span></span>
           </button>
           <button class="mod-key" data-mod="Shift" data-side="right" data-code="ShiftRight" type="button" aria-pressed="false">
-            <span class="mod-name">Shift</span>
-            <span class="mod-side">Right</span>
+            <div class="mod-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><polyline points="21 11 17 15 21 19"/></svg>
+            </div>
+            <div class="mod-info">
+              <span class="mod-name">Shift</span>
+              <span class="mod-side">Right</span>
+            </div>
             <span class="mod-code">ShiftRight</span>
-            <span class="mod-indicator" aria-hidden="true"></span>
+            <span class="mod-indicator" aria-hidden="true"><span class="indicator-dot"></span></span>
           </button>
           <button class="mod-key" data-mod="Alt" data-side="left" data-code="AltLeft" type="button" aria-pressed="false">
-            <span class="mod-name">Alt</span>
-            <span class="mod-side">Left</span>
+            <div class="mod-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="mod-info">
+              <span class="mod-name">Alt</span>
+              <span class="mod-side">Left</span>
+            </div>
             <span class="mod-code">AltLeft</span>
-            <span class="mod-indicator" aria-hidden="true"></span>
+            <span class="mod-indicator" aria-hidden="true"><span class="indicator-dot"></span></span>
           </button>
           <button class="mod-key" data-mod="Alt" data-side="right" data-code="AltRight" type="button" aria-pressed="false">
-            <span class="mod-name">Alt</span>
-            <span class="mod-side">Right</span>
+            <div class="mod-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="mod-info">
+              <span class="mod-name">Alt</span>
+              <span class="mod-side">Right</span>
+            </div>
             <span class="mod-code">AltRight</span>
-            <span class="mod-indicator" aria-hidden="true"></span>
+            <span class="mod-indicator" aria-hidden="true"><span class="indicator-dot"></span></span>
           </button>
           <button class="mod-key" data-mod="Meta" data-side="left" data-code="MetaLeft" type="button" aria-pressed="false">
-            <span class="mod-name">Meta</span>
-            <span class="mod-side">Left</span>
+            <div class="mod-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M7 12h10M12 7v10"/></svg>
+            </div>
+            <div class="mod-info">
+              <span class="mod-name">Meta</span>
+              <span class="mod-side">Left</span>
+            </div>
             <span class="mod-code">MetaLeft</span>
-            <span class="mod-indicator" aria-hidden="true"></span>
+            <span class="mod-indicator" aria-hidden="true"><span class="indicator-dot"></span></span>
           </button>
           <button class="mod-key" data-mod="Meta" data-side="right" data-code="MetaRight" type="button" aria-pressed="false">
-            <span class="mod-name">Meta</span>
-            <span class="mod-side">Right</span>
+            <div class="mod-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M7 12h10M12 7v10"/></svg>
+            </div>
+            <div class="mod-info">
+              <span class="mod-name">Meta</span>
+              <span class="mod-side">Right</span>
+            </div>
             <span class="mod-code">MetaRight</span>
-            <span class="mod-indicator" aria-hidden="true"></span>
+            <span class="mod-indicator" aria-hidden="true"><span class="indicator-dot"></span></span>
           </button>
-          <button class="mod-key" data-mod="CapsLock" data-side="" data-code="CapsLock" type="button" aria-pressed="false">
-            <span class="mod-name">CapsLock</span>
+          <button class="mod-key capslock" data-mod="CapsLock" data-side="" data-code="CapsLock" type="button" aria-pressed="false">
+            <div class="mod-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M7 15h10"/><path d="M7 11h6a2 2 0 0 1 2 2v2"/></svg>
+            </div>
+            <div class="mod-info">
+              <span class="mod-name">CapsLock</span>
+            </div>
             <span class="mod-code">CapsLock</span>
-            <span class="mod-indicator" aria-hidden="true"></span>
+            <span class="mod-indicator" aria-hidden="true"><span class="indicator-dot"></span><span class="indicator-ring"></span></span>
           </button>
         </div>
       </section>
 
-      <section class="panel secondary" aria-live="polite" aria-label="Key history">
+      <!-- Secondary Panel: History -->
+      <section class="panel secondary glass" aria-live="polite" aria-label="Key history">
         <div class="panel-header">
-          <h2>Recent Keys (last 10)</h2>
-          <button class="clear-btn" id="clear-history" type="button" aria-label="Clear history">Clear</button>
+          <h2>Recent Keys</h2>
+          <button class="clear-btn" id="clear-history" type="button" aria-label="Clear history">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Clear
+          </button>
         </div>
         <div class="history-list" id="history-list" role="log" aria-live="polite">
-          <div class="history-empty">Press keys to see history…</div>
+          <div class="history-empty">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12M6 12h10M6 16h8"/></svg>
+            <span>Press keys to see history…</span>
+          </div>
         </div>
       </section>
 
-      <section class="panel tertiary">
+      <!-- Tertiary Panel: Keyboard Map -->
+      <section class="panel tertiary glass" aria-label="Keyboard map">
         <div class="panel-header">
           <h2>Keyboard Map</h2>
           <div class="keyboard-legend" aria-hidden="true">
-            <span class="legend-item"><kbd class="legend-key"></kbd> Pressed</span>
-            <span class="legend-item"><kbd class="legend-key mod"></kbd> Modifier</span>
+            <span class="legend-item">
+              <span class="legend-key"></span>
+              Default
+            </span>
+            <span class="legend-item">
+              <span class="legend-key mod"></span>
+              Modifier
+            </span>
+            <span class="legend-item">
+              <span class="legend-key active"></span>
+              Pressed
+            </span>
+            <span class="legend-item">
+              <span class="legend-key locked"></span>
+              Locked
+            </span>
           </div>
         </div>
-        <div class="keyboard-map" id="keyboard-map" aria-label="Visual keyboard showing pressed keys"></div>
+        <div class="keyboard-map-wrap">
+          <div class="keyboard-map" id="keyboard-map" aria-label="Visual keyboard showing pressed keys"></div>
+        </div>
       </section>
     </main>
 
     <footer class="footer">
-      <p>Press any key — <kbd>Space</kbd> <kbd>Enter</kbd> <kbd>Escape</kbd> <kbd>Shift</kbd> <kbd>Control</kbd> <kbd>Alt</kbd> <kbd>Meta</kbd> <kbd>ArrowUp</kbd> — works with all keys</p>
+      <p>Press any key — <kbd>Space</kbd> <kbd>Enter</kbd> <kbd>Escape</kbd> <kbd>Shift</kbd> <kbd>Control</kbd> <kbd>Alt</kbd> <kbd>Meta</kbd> <kbd>ArrowUp</kbd></p>
       <p class="credit">WD-03 · yugkartik007</p>
     </footer>
   </div>

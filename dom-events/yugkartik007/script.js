@@ -1,6 +1,6 @@
-/* WD-03 — Keyboard Event Visualizer | Professional Edition
+/* WD-03 — Keyboard Event Visualizer | Premium Professional Edition
  * Author: yugkartik007
- * Realistic Keyboard Map + Left/Right Modifiers + CapsLock + Polish
+ * Glassmorphism + Realistic 3D Keycaps + Micro-interactions + Polish
  */
 
 (function () {
@@ -12,27 +12,27 @@
   const codeValueEl = document.getElementById('code-value');
   const whichValueEl = document.getElementById('which-value');
   const locationValueEl = document.getElementById('location-value');
-  const keycapEl = document.getElementById('keycap');
-  const keycapFaceEl = keycapEl?.querySelector('.keycap-face');
+  const keycap3dEl = document.getElementById('keycap-3d');
+  const keycapTextEl = document.getElementById('keycap-text');
   const keyMetaEl = document.getElementById('key-meta');
   const metaRepeatEl = document.getElementById('meta-repeat');
   const metaTimeEl = document.getElementById('meta-time');
   const metaComposeEl = document.getElementById('meta-compose');
   const modifiersGrid = document.getElementById('modifiers-grid');
+  const modSummaryEl = document.getElementById('mod-summary');
   const historyList = document.getElementById('history-list');
   const clearHistoryBtn = document.getElementById('clear-history');
   const keyCountEl = document.getElementById('key-count');
   const keyboardMap = document.getElementById('keyboard-map');
 
   // ── STATE ───────────────────────────────────────────────
-  const activeModifiers = new Map(); // key: "ControlLeft", value: { pressed: true, element }
+  const activeModifiers = new Map();
   const history = [];
   const MAX_HISTORY = 10;
   let keyPressCount = 0;
-  const pressedKeycaps = new Set(); // for keyboard map
+  const pressedKeycaps = new Set();
 
   // ── KEYBOARD LAYOUT DATA ────────────────────────────────
-  // Based on standard ANSI 104-key layout
   const KEYBOARD_LAYOUT = [
     // Row 1: Function keys
     [
@@ -127,7 +127,7 @@
       { code: 'ControlLeft', label: 'Ctrl', wide: 1.25, isMod: true },
       { code: 'MetaLeft', label: 'Win', wide: 1.25, isMod: true },
       { code: 'AltLeft', label: 'Alt', wide: 1.25, isMod: true },
-      { code: 'Space', label: '', wide: 6.25 },
+      { code: 'Space', label: 'Space', wide: 6.25 },
       { code: 'AltRight', label: 'Alt', wide: 1.25, isMod: true },
       { code: 'MetaRight', label: 'Win', wide: 1.25, isMod: true },
       { code: 'ControlRight', label: 'Ctrl', wide: 1.25, isMod: true },
@@ -135,8 +135,6 @@
     ],
   ];
 
-  // ── KEYCODE TO KEYBOARD MAP INDEX ───────────────────────
-  // Build a lookup: code -> { row, col, element }
   const keyMapElements = new Map();
 
   // ── FORMATTERS ──────────────────────────────────────────
@@ -149,13 +147,12 @@
       ScrollLock: 'ScrlLk', Pause: 'Pause', Insert: 'Ins', Home: 'Home',
       End: 'End', PageUp: 'PgUp', PageDown: 'PgDn', NumLock: 'NumLk',
       Control: 'Ctrl', Meta: 'Win', Alt: 'Alt', Shift: 'Shift',
+      Space: 'Space',
     };
     return special[key] || (key.length === 1 ? key.toUpperCase() : key);
   }
 
-  function formatCode(code) {
-    return code;
-  }
+  function formatCode(code) { return code; }
 
   function formatLocation(location) {
     const loc = { 0: 'Standard', 1: 'Left', 2: 'Right', 3: 'Numpad' };
@@ -170,8 +167,8 @@
   // ── KEYBOARD MAP RENDERING ──────────────────────────────
   function renderKeyboardMap() {
     keyboardMap.innerHTML = '';
-    KEYBOARD_LAYOUT.forEach((row, rowIdx) => {
-      row.forEach((key, colIdx) => {
+    KEYBOARD_LAYOUT.forEach((row) => {
+      row.forEach((key) => {
         if (key.empty) {
           const spacer = document.createElement('div');
           spacer.className = 'kb-key empty';
@@ -185,10 +182,10 @@
         btn.className = 'kb-key';
         if (key.isMod) btn.classList.add('mod');
         btn.dataset.code = key.code;
-        btn.dataset.key = key.code;
         btn.setAttribute('aria-label', key.label || key.code);
         if (key.wide !== false) {
-          btn.classList.add(`wide-${String(key.wide).replace('.', '-')}`);
+          const wideClass = `wide-${String(key.wide).replace('.', '-')}`;
+          btn.classList.add(wideClass);
           btn.style.gridColumn = `span ${key.wide}`;
         }
 
@@ -202,7 +199,7 @@
           shiftLabel.className = 'kb-shift-label';
           shiftLabel.textContent = key.shiftLabel;
           shiftLabel.style.fontSize = '0.5rem';
-          shiftLabel.style.opacity = '0.5';
+          shiftLabel.style.opacity = '0.4';
           shiftLabel.style.position = 'absolute';
           shiftLabel.style.top = '2px';
           shiftLabel.style.right = '2px';
@@ -211,13 +208,12 @@
 
         btn.addEventListener('click', () => simulateKeyPress(key.code));
         keyboardMap.appendChild(btn);
-        keyMapElements.set(key.code, { element: btn, row: rowIdx, col: colIdx });
+        keyMapElements.set(key.code, { element: btn });
       });
     });
   }
 
   function simulateKeyPress(code) {
-    // Find the key event properties for this code
     const event = new KeyboardEvent('keydown', { code, bubbles: true });
     window.dispatchEvent(event);
   }
@@ -232,6 +228,9 @@
           activeModifiers.set(code, { pressed: true, element: el });
           el.classList.add('active');
           el.setAttribute('aria-pressed', 'true');
+          // Also update keyboard map
+          const mapEl = keyMapElements.get(code);
+          if (mapEl) mapEl.element.classList.add('active');
         }
       }
     } else {
@@ -239,15 +238,20 @@
         activeModifiers.delete(code);
         existing.element.classList.remove('active');
         existing.element.setAttribute('aria-pressed', 'false');
+        // Also update keyboard map
+        const mapEl = keyMapElements.get(code);
+        if (mapEl) mapEl.element.classList.remove('active');
       }
     }
+    updateModSummary();
     updateKeyCount();
   }
 
-  function updateCapsLock(pressed) {
+  function updateCapsLock(locked) {
     const el = modifiersGrid.querySelector('[data-code="CapsLock"]');
+    const mapEl = keyMapElements.get('CapsLock');
     if (el) {
-      if (pressed) {
+      if (locked) {
         el.classList.add('locked');
         el.setAttribute('aria-pressed', 'true');
       } else {
@@ -255,11 +259,16 @@
         el.setAttribute('aria-pressed', 'false');
       }
     }
-    // Also update keyboard map
-    const mapEl = keyMapElements.get('CapsLock');
     if (mapEl) {
-      if (pressed) mapEl.element.classList.add('locked');
+      if (locked) mapEl.element.classList.add('locked');
       else mapEl.element.classList.remove('locked');
+    }
+  }
+
+  function updateModSummary() {
+    if (modSummaryEl) {
+      const count = activeModifiers.size;
+      modSummaryEl.querySelector('.mod-count').textContent = count;
     }
   }
 
@@ -270,6 +279,7 @@
     const displayWhich = e.which || e.keyCode || '—';
     const displayLocation = formatLocation(e.location);
 
+    // Update key value with animation
     keyValueEl.textContent = displayKey;
     keyValueEl.classList.add('pressed');
     keyValueEl.removeAttribute('data-placeholder');
@@ -278,11 +288,11 @@
     whichValueEl.textContent = displayWhich;
     locationValueEl.textContent = displayLocation;
 
-    // Keycap visual
-    if (keycapFaceEl) {
-      keycapFaceEl.textContent = displayKey.length > 4 ? displayKey.slice(0, 4) : displayKey;
+    // 3D Keycap visual
+    if (keycapTextEl) {
+      keycapTextEl.textContent = displayKey.length > 3 ? displayKey.slice(0, 3) : displayKey;
     }
-    keycapEl.classList.add('active');
+    keycap3dEl?.classList.add('pressed');
 
     // Meta info
     metaRepeatEl.textContent = e.repeat ? 'true' : 'false';
@@ -293,8 +303,8 @@
     // Clear pressed states after animation
     setTimeout(() => {
       keyValueEl.classList.remove('pressed');
-      keycapEl.classList.remove('active');
-    }, 200);
+      keycap3dEl?.classList.remove('pressed');
+    }, 250);
 
     // Keyboard map visual
     const mapEl = keyMapElements.get(e.code);
@@ -320,7 +330,7 @@
     item.className = 'history-item animate-in';
     item.innerHTML = `
       <span class="history-key">${displayKey}</span>
-      <span class="history-time" style="font-size:0.65rem;opacity:0.5;margin-left:8px;font-family:var(--font-mono);">${time}</span>
+      <span class="history-time">${time}</span>
     `;
     historyList.insertBefore(item, historyList.firstChild);
 
@@ -330,13 +340,19 @@
   }
 
   function clearHistory() {
-    historyList.innerHTML = '<div class="history-empty">Press keys to see history…</div>';
+    historyList.innerHTML = `
+      <div class="history-empty">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12M6 12h10M6 16h8"/></svg>
+        <span>Press keys to see history…</span>
+      </div>
+    `;
   }
 
   // ── KEY COUNT ───────────────────────────────────────────
   function updateKeyCount() {
     keyPressCount++;
-    keyCountEl.textContent = `${keyPressCount} key${keyPressCount !== 1 ? 's' : ''} pressed`;
+    const count = activeModifiers.size > 0 ? `${activeModifiers.size} active` : '';
+    keyCountEl.querySelector('span:last-child').textContent = `${keyPressCount} key${keyPressCount !== 1 ? 's' : ''} pressed`;
   }
 
   // ── EVENT HANDLERS ──────────────────────────────────────
@@ -373,9 +389,14 @@
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
 
-    // Focus management for accessibility
+    // Focus management
     document.addEventListener('click', () => {
       document.body.focus();
+    });
+
+    // Initial animation trigger
+    requestAnimationFrame(() => {
+      document.body.classList.add('loaded');
     });
   }
 
