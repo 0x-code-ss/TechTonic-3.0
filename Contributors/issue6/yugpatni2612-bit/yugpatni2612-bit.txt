@@ -1,0 +1,10 @@
+
+approach - my approach was to go on youtube and try to make the burger with the tutorial , 2 buns , one patty chesse tomato , lettuce etc
+
+Modelling techniques-i used cloth collision , chesse ko divide kara gravity etc use kari
+
+materials-normally colour wheel me colour drag kar raha tha jab tak it look fine ,roughness etc patty me jayda rakhi and cheesse me 0.05 something
+
+details - lettuce ko 2 baar rakha burger me vo bhi rotate karke taki folds alag alag dikhe, also tomato ko alag alag rakha taki real dikhe(i am not able to explain correctly)
+
+challenges- mene pura burger hi ulta bana diya tha to jab gravity use kar raha tha chesse me to vo niche ke jagah upar jaa rahi thi 30min laga samjh ne me ki mene ulta banaya hai sab to fir gravity change karke 9.8 kardi -9.8 ki jagah , it was preety tough took me 3hours but mujhe blender use karte aa gaya thank you
