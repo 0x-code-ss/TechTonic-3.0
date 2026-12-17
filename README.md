@@ -692,8 +692,10 @@
      </td>
   </tr>
 </table>
+<!-- Contributor Card -->
 <table>
   <tr>
+    <td align="center" width="150">
       <a href="https://github.com/UtkarshCodecom">
         <img src="https://github.com/UtkarshCodecom.png?size=160" width="105" height="105" alt="Utkarsh Kumar" />
       </a>
