@@ -689,6 +689,27 @@
       <b>Stack:</b> <code>C</code> <code>C++</code> <code>HTML</code> <code>CSS</code> <code>JavaScript</code>
       <br />
       <b>One-liner:</b> <i>"If you're going through hell...... keep going."</i>
+     </td>
+  </tr>
+</table>
+<table>
+  <tr>
+      <a href="https://github.com/UtkarshCodecom">
+        <img src="https://github.com/UtkarshCodecom.png?size=160" width="105" height="105" alt="Utkarsh Kumar" />
+      </a>
+      <br />
+      <a href="https://github.com/UtkarshCodecom">
+        <img src="https://img.shields.io/badge/@UtkarshCodecom-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/UtkarshCodecom">Utkarsh Kumar</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>Kotlin</code> <code>Jetpack Compose</code> <code>MongoDB</code> <code>Express</code> <code>React</code> <code>Node.js</code>
+      <br />
+      <b>One-liner:</b> <i>"Learn by building, not by lectures."</i>
     </td>
   </tr>
 </table>
