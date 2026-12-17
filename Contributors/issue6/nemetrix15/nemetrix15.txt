@@ -1,0 +1,28 @@
+My Approach:
+	o First of all, I searched for some reference images on google
+	o Decided what all contents I wanted in my burger
+	o So, I needed Buns, Patty, Lettuce, Tomato, Onion (and obviously some tasty cheese slices :p)
+Modelling Techniques:
+	o Built the buns from scratch from a circle cuz I wasn't getting a satisying enough shape with a semicircle T_T
+	o Used proportional editing and sculpting to distort the buns and patty
+	o Modifiers like solidify, subsurface, bevel
+	o Used a hair particle system with a weight painted map to put the handmade sesame seed on the upper bun
+	o onions were simple rings, tomatoes were downloaded and imported cuz i got lazy 0_0 (I tweaked the textures a bit tho to make them look wet, didn't look as good finally as it looked when zoomed in)
+	o cheese and lettuce were hastily sculpted by the grab brush :v
+Materials:
+	o UV unwrapped the bun and texture painted it myself
+	o Searched online to make the texture of the patty and got involved(TOO MUCH) into a tutorial for a detailed patty and although I understood what da guy was doing with those noise textures and color ramps n stuff but I forgot most of it, will have to learn the complex node systems with a course or something maybe ;-;
+	o Gave simple colours to the rest of it like lettuce, cheese etc.
+Details:
+	o HYPER DETAILED PATTY!! ToT
+	o Didn't really think about the onions beforehand, added them last second before rendering out the final image
+	o Added the plate and backdrop to improve the render
+Challenges:
+	o I got many challenges but they were mostly fun
+	o Handling all the nodes in the shader panel, I had to just deal with them anyway but learning about node frames made it kinda easier
+	o ALSO, I learnt how to make the whole gigantic node group into a clean single texture node and that was so fascinating how we could simply put the values which mattered onto that
+	o Couldn't make a realistic lettuce, tomato and onion without taking another business day(didn't overcome it T_T)
+	
+That's all I guess, that was really fun :)
+	
+
