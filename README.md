@@ -715,3 +715,33 @@
     </td>
   </tr>
 </table>
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/sujalll-07">
+        <img src="https://github.com/sujalll-07.png?size=160" width="105" height="105" alt="Sujal Shetty" />
+      </a>
+      <br />
+      <a href="https://github.com/sujalll-07">
+        <img src="https://img.shields.io/badge/@sujalll--07-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/sujalll-07">Sujal Shetty</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b>
+      <code>Python</code>
+      <code>C</code>
+      <code>C++</code>
+      <code>JavaScript</code>
+      <code>React</code>
+      <code>FastAPI</code>
+      <br />
+      <b>One-liner:</b>
+      <i>"Turning ideas into solutions, one commit at a time."</i>
+    </td>
+  </tr>
+</table>
