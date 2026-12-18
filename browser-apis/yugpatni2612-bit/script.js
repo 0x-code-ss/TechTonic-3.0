@@ -69,6 +69,9 @@ speakBtn.addEventListener("click", () => {
     statusText.textContent = "Finished speaking.";
   };
   utterance.onerror = (event) => {
+    if (event.error === 'canceled' || event.error === 'interrupted') {
+      return;
+    }
     statusText.textContent = `Error: ${event.error}`;
   };
 
