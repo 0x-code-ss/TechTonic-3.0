@@ -1,0 +1,11 @@
+coyote time - jab aa thoda saa gir jate ho to kuch milli secs tak fir se jump karne ka chance milta ,isse deathes thodi kam hojati hai(me to fir bhi maar hi raha tha fir bhi ), and player ke reaction time bhi prefect nahi hai isliye yeh design kara hai taki sab smooth dikhe and frustration na ho
+
+jump buffering - as yeh thumara phele click kara hua jump yaad rakhta hai and ground ke pass jate hi instanlty jump kar deta hai , jisse lagta hai ki hawa me jump kar rahe ho. bina jump buffering ke jump slightly phele dabane se player vahi still khada reh jayega
+
+variable jump height - se jump height change hoti depending on the time apne kitni der click kara hai.jayda der hold karne se ek max value of jump hit ho jati hai usse jayda nahi, technical terms me game gravity adjust kar deta hai taki jump height change ho sake , you have to be careful but jayda upar jump karne se player roof pe takra jata hai and hit bounce hoke void me gir jata hai
+
+air control - issme aa in air aapke player ko control kar sakte ho for example you can zig zigally upar jaa sakte hai , unlike real world physics, isse long jump or clif pe chagna easy ho jata hai ,(not for me)
+
+player feedback - isme animation sound visuals and haptics ate hai tho iss game me haptics nahi hai syd(mere laptop me to nahi tha), jaise acc to arrow key aapke player ki eye and body posture change hota hai ya fir dash karne se blue ho jata hai etc
+
+level design and difficulty - ka kya hi bolu abb me fir abhi first level easy tha and fir gradually tougher hota jaa raha tha respwans and checkpoints the taki aap agar mar bhi jate ho to ussi level pe respawn ho sake differnt angke pe jump karna and kabhi kabhi to samjh bhi nahi aata ki jana kaha se kaha he make it overall fun and challenging
