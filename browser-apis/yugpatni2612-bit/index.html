@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text-to-Speech Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Text-to-Speech Playground</h1>
+    <p class="subtitle">Type text, pick a voice, and tweak pitch &amp; speaking rate.</p>
+
+    <label for="text-input">Text to speak</label>
+    <textarea id="text-input" rows="5" placeholder="Hello! Welcome to the Text-to-Speech Playground."></textarea>
+
+    <label for="voice-select">Voice</label>
+    <select id="voice-select">
+      <option value="">Loading voices...</option>
+    </select>
+
+    <div class="sliders">
+      <div class="slider-group">
+        <div class="slider-header">
+          <label for="rate-slider">Rate</label>
+          <span id="rate-value">1.0</span>
+        </div>
+        <input id="rate-slider" type="range" min="0.5" max="2" step="0.1" value="1" />
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <label for="pitch-slider">Pitch</label>
+          <span id="pitch-value">1.0</span>
+        </div>
+        <input id="pitch-slider" type="range" min="0" max="2" step="0.1" value="1" />
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="speak-btn" type="button">Speak</button>
+      <button id="stop-btn" type="button" class="secondary">Stop</button>
+    </div>
+
+    <p id="status" class="status"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
