@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Key Inspector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Key Inspector</h1>
+      <p id="hint" class="hint">Press any key on your keyboard.</p>
+    </header>
+
+    <section class="keycap-wrap" aria-live="polite">
+      <div id="keycap" class="keycap">
+        <span id="keyLabel" class="keycap-label">?</span>
+      </div>
+    </section>
+
+    <section class="readout">
+      <div class="field">
+        <span class="field-name">event.key</span>
+        <code id="keyValue">-</code>
+      </div>
+      <div class="field">
+        <span class="field-name">event.code</span>
+        <code id="codeValue">-</code>
+      </div>
+    </section>
+
+    <section class="mods" aria-label="Modifier keys">
+      <div class="mod" id="mod-Shift">Shift</div>
+      <div class="mod" id="mod-Control">Ctrl</div>
+      <div class="mod" id="mod-Alt">Alt</div>
+      <div class="mod" id="mod-Meta">Meta</div>
+    </section>
+
+    <section class="history">
+      <h2>History <span class="muted">(last 5)</span></h2>
+      <ol id="history" class="history-strip">
+        <li class="empty">Nothing pressed yet</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
