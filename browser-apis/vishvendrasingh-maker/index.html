@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="studio">
+    <header>
+      <h1>Voice Studio</h1>
+      <p class="sub">Type something, choose a voice, and hear it spoken by your browser.</p>
+    </header>
+
+    <p id="unsupported" class="notice" hidden>
+      Your browser does not support speech synthesis. Try Chrome, Edge or Safari.
+    </p>
+
+    <section class="panel">
+      <label for="text">Text to speak</label>
+      <textarea id="text" rows="5" maxlength="1000"
+        placeholder="Type or paste something here...">Hello! This is my first voice studio built with the Web Speech API.</textarea>
+      <div class="count"><span id="charCount">0</span> / 1000</div>
+    </section>
+
+    <section class="panel controls">
+      <div class="control wide">
+        <label for="voice">Voice</label>
+        <select id="voice" disabled>
+          <option>Loading voices...</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="pitch">Pitch <output id="pitchOut" for="pitch">1.0</output></label>
+        <input type="range" id="pitch" min="0" max="2" step="0.1" value="1" />
+      </div>
+
+      <div class="control">
+        <label for="rate">Speed <output id="rateOut" for="rate">1.0</output></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1" />
+      </div>
+
+      <div class="control">
+        <label for="volume">Volume <output id="volumeOut" for="volume">1.0</output></label>
+        <input type="range" id="volume" min="0" max="1" step="0.1" value="1" />
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="speak" class="primary">Speak</button>
+      <button id="pause">Pause</button>
+      <button id="stop">Stop</button>
+      <button id="reset" class="ghost">Reset sliders</button>
+      <span id="status" class="status" role="status" aria-live="polite">Ready</span>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
